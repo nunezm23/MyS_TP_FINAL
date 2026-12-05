@@ -1,5 +1,7 @@
 # Flujo reproducible con Vivado/SDK 2018.3 y ModelSim local
 
+> Comprobaciones y procedimientos de fase 0. Para el alcance aprobado, los gates y las capturas de la demostración, aplicar la [especificación vigente](../PROJECT_SPECIFICATION.md) y el [plan](implementation_plan.md).
+
 Usar PowerShell nativo. Resolver rutas desde la raíz del checkout y usar `&` con una ruta por argumento. En Tcl, usar `[file join ...]`, `[file normalize ...]` y una lista de argumentos. Ejecutar cada fase en su propia ruta de `build/`, con logs, versiones y códigos de salida. Para herramientas antiguas, usar una ruta local corta con permisos de escritura si el TEMP administrado o OneDrive introduce problemas. Registrar tanto el exit code del nativo como el marcador de prueba y los artefactos esperados. Una excepción de PowerShell al arrancar un ejecutable puede dejar `$LASTEXITCODE` con el valor del proceso anterior.
 
 ## ModelSim

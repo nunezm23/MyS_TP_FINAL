@@ -1,5 +1,7 @@
 # Auditoría de reutilización del proyecto CLP
 
+> Registro de fase 0. La [especificación aprobada](../PROJECT_SPECIFICATION.md) mantiene intactos el maestro y su banco y fija el patrón nuevo para este proyecto.
+
 ## Procedencia y estructura
 
 Se inspeccionó `C:\Users\mnnun\OneDrive\Desktop\CLP_TP_FINAL` como referencia de solo lectura. Los Tcl `scripts/spi/build-spi.tcl` y el XDC `constraints/spi_demo.xdc` identifican Arty Z7-10, Zynq-7010 `xc7z010clg400-1`, CLK125 y período de 8 ns. El informe `docs/validation/phase0-hardware-validation.md` registra históricamente un contador comprobado sobre la placa y una medición de 20 ciclos en 21,81 s. Es evidencia del proyecto anterior. `build/spi-vivado/` contiene builds base e ILA con `utilization_synth.rpt`, `utilization_routed.rpt`, `utilization_hierarchical.rpt`, `timing_summary.rpt` y `metrics.json`, por ejemplo `ila-20261010-205029-104/`. Esos números pertenecen a CLP.

@@ -1,0 +1,1 @@
+B2=FAIL: BD 41-759 tied AXIS handshake pins low during output-product generation; run stopped.

@@ -1,0 +1,7 @@
+/build/
+/results/phase1/runs/
+.Xil/
+.srcs/
+webtalk.jou
+webtalk.log
+__pycache__/

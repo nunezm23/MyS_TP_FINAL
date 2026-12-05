@@ -1,0 +1,3 @@
+# Conservar los SHA-256 de las dos copias originales de CLP.
+/rtl/spi_master.vhd -text
+/tb/tb_spi_master.vhd -text

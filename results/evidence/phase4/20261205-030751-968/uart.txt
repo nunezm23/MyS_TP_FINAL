@@ -1,0 +1,49 @@
+COM=COM3 ID=FTDIBUS\VID_0403+PID_6010+003017BE94D7B\0000 115200 8N1
+Startup test: A5 3C 42 96
+AXIS TX complete (4 bytes); verify SPI with ILA.
+
+AXIS TO SPI - FINAL PROJECT
+
+1. Run automatic transmission test
+2. Send hexadecimal byte
+3. Send ASCII string
+> 
+[PC] 2
+2
+Two hexadecimal digits: 
+[PC] 96
+96
+AXIS TX complete (1 bytes); verify SPI with ILA.
+
+AXIS TO SPI - FINAL PROJECT
+
+1. Run automatic transmission test
+2. Send hexadecimal byte
+3. Send ASCII string
+> 
+[PC] 3
+3
+ASCII string (1-32 characters): 
+[PC] HELLO
+HELLO
+AXIS TX complete (5 bytes); verify SPI with ILA.
+
+AXIS TO SPI - FINAL PROJECT
+
+1. Run automatic transmission test
+2. Send hexadecimal byte
+3. Send ASCII string
+> 
+[PC] 3
+3
+ASCII string (1-32 characters): 
+[PC] HELLO
+HELLO
+AXIS TX complete (5 bytes); verify SPI with ILA.
+
+AXIS TO SPI - FINAL PROJECT
+
+1. Run automatic transmission test
+2. Send hexadecimal byte
+3. Send ASCII string
+> 

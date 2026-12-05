@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Sat Dec  5 02:57:51 2026
+# Process ID: 20932
+# Current directory: C:/Users/mnnun/AppData/Local/Temp/mys-h-20261205-025748-777
+# Command line: vivado.exe -mode batch -notrace -source C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\scripts\hardware\hardware.tcl -log C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\results\evidence\phase4\20261205-025748-777\program.log -journal C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\results\evidence\phase4\20261205-025748-777\program.jou -tclargs programar 003017BE94D7A C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\build\vivado\latest\system.bit C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\build\vivado\latest\system.ltx
+# Log file: C:/Users/mnnun/OneDrive/Documents/GitHub/MyS_TP_FINAL/results/evidence/phase4/20261205-025748-777/program.log
+# Journal file: C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\results\evidence\phase4\20261205-025748-777\program.jou
+#-----------------------------------------------------------
+source {C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\scripts\hardware\hardware.tcl} -notrace

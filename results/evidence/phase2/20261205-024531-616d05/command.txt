@@ -1,0 +1,3 @@
+Ejecutable: C:\Xilinx\Vivado\2018.3\bin\vivado.bat
+Directorio: C:\Users\mnnun\AppData\Local\Temp\mys-v\20261205-024531-616d05
+Argumentos: ["-mode","batch","-notrace","-source","C:\\Users\\mnnun\\OneDrive\\Documents\\GitHub\\MyS_TP_FINAL\\scripts\\vivado\\create_project.tcl","-log","vivado.log","-journal","vivado.jou","-tclargs","C:\\Users\\mnnun\\OneDrive\\Documents\\GitHub\\MyS_TP_FINAL","C:\\Users\\mnnun\\AppData\\Local\\Temp\\mys-v\\20261205-024531-616d05","C:\\Users\\mnnun\\OneDrive\\Documents\\GitHub\\MyS_TP_FINAL\\build\\boards",8192]

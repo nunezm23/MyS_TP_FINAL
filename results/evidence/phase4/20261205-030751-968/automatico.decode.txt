@@ -1,0 +1,9 @@
+AXIS 256: TDATA=0x000000A5
+AXIS 1959: TDATA=0x0000003C
+AXIS 3662: TDATA=0x00000042
+AXIS 5365: TDATA=0x00000096
+CS 258–1958: A5 (10100101), 8 subidas + 8 bajadas, setup/hold 100/100 ciclos, CS activo 1700 ciclos
+CS 1961–3661: 3C (00111100), 8 subidas + 8 bajadas, setup/hold 100/100 ciclos, CS activo 1700 ciclos
+CS 3664–5364: 42 (01000010), 8 subidas + 8 bajadas, setup/hold 100/100 ciclos, CS activo 1700 ciclos
+CS 5367–7067: 96 (10010110), 8 subidas + 8 bajadas, setup/hold 100/100 ciclos, CS activo 1700 ciclos
+PASS: tramas completas = 4, SCLK nominal 500000 Hz

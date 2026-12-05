@@ -1,0 +1,6 @@
+  1  APU
+     2  ARM Cortex-A9 MPCore #0 (Vector Catch)
+     3  ARM Cortex-A9 MPCore #1 (Running)
+  4  xc7z010
+     5  Legacy Debug Hub
+MYS_PS_OK=run

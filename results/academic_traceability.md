@@ -1,5 +1,7 @@
 # Trazabilidad académica del TP final
 
+> Matriz de fase 0. Los requisitos docentes siguen vigentes. La [especificación aprobada](../PROJECT_SPECIFICATION.md) incorpora `96` al patrón automático, incluye UART0 interactiva y fija las demostraciones de hardware.
+
 Exploración del 2 de diciembre de 2026. La evidencia de la matriz es la que se requiere para el cierre futuro. La revisión de documentos confirma los requisitos.
 
 ## Fuentes y criterio de aplicación

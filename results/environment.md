@@ -1,5 +1,7 @@
 # Entorno local y comprobaciones de fase 0
 
+> Estado observado durante la exploración. La [autorización posterior](implementation_plan.md) confirmó las versiones y habilitó programación JTAG volátil y validación física.
+
 ## Windows, repositorio y herramientas auxiliares
 
 PowerShell Core 7.6.9 sobre Win32NT, host Windows `10.0.26300`. La ejecución fue nativa en Windows. `git --version` devolvió `2.50.1.windows.1` y `python --version` devolvió `3.15.0`. Git se resolvió en `C:\Program Files\Git\cmd\git.exe`, Python en `C:\Python315\python.exe` y PuTTY 0.83 en `C:\Program Files\PuTTY\putty.exe`. El checkout está en OneDrive y los proyectos de prueba se aislaron en directorios de trabajo temporales. Se leyeron el directorio CLP del escritorio y la documentación instalada. El sandbox de Codex asigna un TEMP de sesión bajo `AppData\Local\Packages\openai.codex_…\AC\#!sandbox…\Temp`. Este path y el contexto del proceso importan para las herramientas antiguas. No se cambió la configuración global.

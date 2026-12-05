@@ -1,0 +1,27 @@
+  1  APU
+     2  ARM Cortex-A9 MPCore #0 (Running)
+     3  ARM Cortex-A9 MPCore #1 (Running)
+  4  xc7z010
+     5  Legacy Debug Hub
+INFO: [Hsi 55-1698] elapsed time for repository loading 0 seconds
+
+Downloading Program -- C:/Users/mnnun/AppData/Local/Temp/mh-030751-968/mys_app.elf
+	section, .text: 0x00100000 - 0x001035c3
+	section, .init: 0x001035c4 - 0x001035db
+	section, .fini: 0x001035dc - 0x001035f3
+	section, .rodata: 0x001035f4 - 0x0010394b
+	section, .data: 0x00103950 - 0x00103de7
+	section, .eh_frame: 0x00103de8 - 0x00103deb
+	section, .mmu_tbl: 0x00104000 - 0x00107fff
+	section, .init_array: 0x00108000 - 0x00108003
+	section, .fini_array: 0x00108004 - 0x00108007
+	section, .bss: 0x00108008 - 0x001080e3
+	section, .heap: 0x001080e4 - 0x0010a0ef
+	section, .stack: 0x0010a0f0 - 0x0010d8ef
+
+  0%    0MB   0.0MB/s  ??:?? ETA
+100%    0MB   0.5MB/s  00:00    
+
+Setting PC to Program Start Address 0x00100000
+Successfully downloaded C:/Users/mnnun/AppData/Local/Temp/mh-030751-968/mys_app.elf
+MYS_PS_OK=prepare

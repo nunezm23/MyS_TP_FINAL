@@ -1,0 +1,11 @@
+AXIS 256: TDATA=0x00000048
+AXIS 1959: TDATA=0x00000045
+AXIS 3662: TDATA=0x0000004C
+AXIS 5365: TDATA=0x0000004C
+AXIS 7068: TDATA=0x0000004F
+CS 258–1958: 48 (01001000), 8 subidas + 8 bajadas, setup/hold 100/100 ciclos, CS activo 1700 ciclos
+CS 1961–3661: 45 (01000101), 8 subidas + 8 bajadas, setup/hold 100/100 ciclos, CS activo 1700 ciclos
+CS 3664–5364: 4C (01001100), 8 subidas + 8 bajadas, setup/hold 100/100 ciclos, CS activo 1700 ciclos
+CS 5367–7067: 4C (01001100), 8 subidas + 8 bajadas, setup/hold 100/100 ciclos, CS activo 1700 ciclos
+El CSV termina dentro de una trama
+PASS: tramas completas = 4, SCLK nominal 500000 Hz

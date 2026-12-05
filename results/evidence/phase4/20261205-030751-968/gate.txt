@@ -1,0 +1,6 @@
+H1=PASS
+Capturas ILA y handshakes AXIS comprobados en el CSV de cada caso.
+automatico: AXIS A5 3C 42 96, TLAST 0 0 0 1, SPI 4 trama(s) completa(s).
+hex96: AXIS 96, TLAST 1, SPI 1 trama(s) completa(s).
+hello_1: AXIS 48 45 4C 4C 4F, TLAST 0 0 0 0 1, SPI 4 trama(s) completa(s).
+hello_2: AXIS 4F, TLAST 1, SPI 1 trama(s) completa(s).

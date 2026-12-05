@@ -1,0 +1,22 @@
+
+Status       : OK
+Class        : USB
+FriendlyName : USB Serial Converter B
+InstanceId   : USB\VID_0403&PID_6010&MI_01\7&19120CCF&1&0001
+
+Status       : OK
+Class        : Ports
+FriendlyName : USB Serial Port (COM3)
+InstanceId   : FTDIBUS\VID_0403+PID_6010+003017BE94D7B\0000
+
+Status       : OK
+Class        : USB
+FriendlyName : USB Composite Device
+InstanceId   : USB\VID_0403&PID_6010\003017BE94D7
+
+Status       : OK
+Class        : USB
+FriendlyName : USB Serial Converter A
+InstanceId   : USB\VID_0403&PID_6010&MI_00\7&19120CCF&1&0000
+
+

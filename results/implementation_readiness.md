@@ -1,5 +1,7 @@
 # Definición de ingeniería y preparación para implementar
 
+> Informe histórico de cierre de fase 0. El [plan vigente](implementation_plan.md) recoge las decisiones aprobadas después de la exploración, incluida la UART0 interactiva, el patrón A5 3C 42 96 y las fases 1–5.
+
 ## 1. Resumen ejecutivo
 
 La línea base es una demostración automática en Arty Z7-10. Cortex-A9 ejecuta C standalone, publica cuatro palabras en una FIFO AXI4-Lite → AXI4-Stream y el IP propio transmite cuatro tramas SPI. La ILA registra las señales internas del FPGA. Esta etapa verifica herramientas y decisiones de diseño. Los gates de integración, compilación del proyecto y validación de placa se ejecutarán tras sus respectivas autorizaciones.

@@ -1,0 +1,4 @@
+AXIS 256: TDATA=0x0000004F
+El CSV empieza dentro de una trama
+CS 258–1958: 4F (01001111), 8 subidas + 8 bajadas, setup/hold 100/100 ciclos, CS activo 1700 ciclos
+PASS: tramas completas = 1, SCLK nominal 500000 Hz

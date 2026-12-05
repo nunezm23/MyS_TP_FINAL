@@ -1,0 +1,35 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Sat Dec  5 02:54:06 2026
+# Process ID: 28656
+# Current directory: C:/Users/mnnun/OneDrive/Documents/GitHub/MyS_TP_FINAL/results/evidence/phase4/discovery
+# Command line: vivado.exe -mode batch -notrace -source C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\scripts\hardware\hardware.tcl -log discovery.log -journal discovery.jou -tclargs descubrir 003017BE94D7A
+# Log file: C:/Users/mnnun/OneDrive/Documents/GitHub/MyS_TP_FINAL/results/evidence/phase4/discovery/discovery.log
+# Journal file: C:/Users/mnnun/OneDrive/Documents/GitHub/MyS_TP_FINAL/results/evidence/phase4/discovery\discovery.jou
+#-----------------------------------------------------------
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at 'C'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source {C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\scripts\hardware\hardware.tcl} -notrace
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2018.3
+  **** Build date : Dec  7 2018-00:40:27
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+
+JTAG_TARGETS=
+No se encontro un unico objetivo Arty Z7-10 con serial 003017BE94D7A
+No se encontro un unico objetivo Arty Z7-10 con serial 003017BE94D7A
+    while executing
+"error "No se encontro un unico objetivo Arty Z7-10 con serial $serial""
+****** Webtalk v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source C:/Users/mnnun/OneDrive/Documents/GitHub/MyS_TP_FINAL/results/evidence/phase4/discovery/.Xil/Vivado-28656-ZEUS/webtalk/labtool_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Sat Dec  5 02:54:14 2026...
+INFO: [Common 17-206] Exiting Vivado at Sat Dec  5 02:54:14 2026...

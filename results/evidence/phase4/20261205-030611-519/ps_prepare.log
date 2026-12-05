@@ -1,0 +1,14 @@
+  1  APU
+     2  ARM Cortex-A9 MPCore #0 (Vector Catch)
+     3  ARM Cortex-A9 MPCore #1 (Running)
+  4  xc7z010
+     5  Legacy Debug Hub
+ERROR: [Common 17-1293] The path 'C:/Users/mnnun/OneDrive/Documents/GitHub/MyS_TP_FINAL/build/vivado/latest' already exists, is a directory, but is not writable.
+
+ERROR: [Common 17-1293] The path 'C:/Users/mnnun/OneDrive/Documents/GitHub/MyS_TP_FINAL/build/vivado/latest' already exists, is a directory, but is not writable.
+
+    while executing
+"::hsi::open_hw_design $params(hw)"
+    (procedure "loadhw" line 64)
+    invoked from within
+"loadhw -hw $hdf"

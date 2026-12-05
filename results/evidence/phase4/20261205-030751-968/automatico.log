@@ -1,0 +1,31 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Sat Dec  5 03:08:29 2026
+# Process ID: 28416
+# Current directory: C:/Users/mnnun/AppData/Local/Temp/mh-030751-968
+# Command line: vivado.exe -mode batch -notrace -source C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\scripts\hardware\hardware.tcl -log C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\results\evidence\phase4\20261205-030751-968\automatico.log -journal C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\results\evidence\phase4\20261205-030751-968\automatico.jou -tclargs capturar 003017BE94D7A C:\Users\mnnun\AppData\Local\Temp\mh-030751-968\system.bit C:\Users\mnnun\AppData\Local\Temp\mh-030751-968\system.ltx C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\results\evidence\phase4\20261205-030751-968\automatico 8192 256 000000A5
+# Log file: C:/Users/mnnun/OneDrive/Documents/GitHub/MyS_TP_FINAL/results/evidence/phase4/20261205-030751-968/automatico.log
+# Journal file: C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\results\evidence\phase4\20261205-030751-968\automatico.jou
+#-----------------------------------------------------------
+source {C:\Users\mnnun\OneDrive\Documents\GitHub\MyS_TP_FINAL\scripts\hardware\hardware.tcl} -notrace
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+JTAG_TARGETS=localhost:3121/xilinx_tcf/Digilent/003017BE94D7A
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/003017BE94D7A
+JTAG_DEVICES=arm_dap_0 xc7z010_1
+JTAG_VERIFIED=localhost:3121/xilinx_tcf/Digilent/003017BE94D7A xc7z010 13722093
+INFO: [Labtools 27-2302] Device xc7z010 (JTAG device index = 1) is programmed with a design that has 1 ILA core(s).
+ILA_PROBES=system_i/axis_tdata system_i/axis_tlast system_i/axis_tready system_i/axis_tvalid system_i/spi_busy system_i/spi_cs_n system_i/spi_done system_i/spi_mosi system_i/spi_sclk system_i/spi_start
+INFO: [Labtools 27-1964] The ILA core 'hw_ila_1' trigger was armed at 2026-Dec-05 03:08:35
+INFO: [Labtools 27-1966] The ILA core 'hw_ila_1' triggered at 2026-Dec-05 03:08:37
+MYS_HW_OK=capturar
+INFO: [Labtoolstcl 44-464] Closing hw_target localhost:3121/xilinx_tcf/Digilent/003017BE94D7A
+****** Webtalk v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source C:/Users/mnnun/AppData/Local/Temp/mh-030751-968/.Xil/Vivado-28416-ZEUS/webtalk/labtool_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Sat Dec  5 03:08:39 2026...
+INFO: [Common 17-206] Exiting Vivado at Sat Dec  5 03:08:39 2026...

@@ -1,0 +1,3 @@
+AXIS 254: TDATA=0x00000096
+CS 256–1956: 96 (10010110), 8 subidas + 8 bajadas, setup/hold 100/100 ciclos, CS activo 1700 ciclos
+PASS: tramas completas = 1, SCLK nominal 500000 Hz

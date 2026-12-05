@@ -1,11 +1,11 @@
 # Trabajo práctico final — Microarquitecturas y Softcores
-## Especificación técnica y transferencia a Codex local
-**Versión 1.0 | 2 de diciembre de 2026 | Estado: diseño definido, implementación y validación pendientes**
+## Especificación técnica
+**Versión 2.0 | 5 de diciembre de 2026 | Alcance aprobado para fases 1–5**
 
 ## 1. Objetivo y autoridad de requisitos
-Diseñar, simular, implementar y validar un IP Core propio AXI4-Stream → SPI en Arty Z7-10, alimentado por una aplicación C bare-metal ejecutada en Cortex-A9. Observar MOSI, SCLK y CS_n con ILA. Reutilizar el maestro SPI propio entregado en Circuitos Lógicos Programables (CLP). El profesor propuso AXIS de entrada, SPI de salida e ILA; UART interactiva y retorno mediante esclavo son ampliaciones, no requisitos base. El PDF del TP prevalece sobre interpretaciones conversacionales. El objetivo es un trabajo pequeño, comprensible y reproducible, no una plataforma de producción.
+Diseñar, simular, implementar y validar un IP Core propio AXI4-Stream → SPI en Arty Z7-10, alimentado por una aplicación C bare-metal ejecutada en Cortex-A9. Observar MOSI, SCLK y CS_n con ILA. Reutilizar el maestro SPI propio entregado en Circuitos Lógicos Programables (CLP). El profesor propuso AXIS de entrada, SPI de salida e ILA. El alumno aprobó incluir UART0 interactiva para la demostración. El PDF del TP prevalece en requisitos académicos.
 
-Fuentes locales que el alumno debe colocar en `references/` sin modificar: `Trabajo_práctico_final_MyS(1).pdf` (o nombre original equivalente), `ClasesMicroArquitectura(1).zip`, `CLP_TP_FINAL.zip`. Los dos primeros fueron revisados; también se inspeccionaron los módulos SPI originales del tercero. Confirmar la disponibilidad de las tres fuentes al iniciar. El consentimiento docente sobre el tema está respaldado por la conversación aportada por el alumno; la relación concreta con el trabajo final de carrera y aceptación de reutilización deben registrarse sin inventarlas. Si no existe relación directa, documentar que se trata de una alternativa propuesta al docente según el propio enunciado y obtener confirmación del alumno.
+Fuentes originales revisadas en fase 0: PDF docente en la raíz, 21 PDF en `ClasesMicroArquitectura/` y el proyecto externo `C:\Users\mnnun\OneDrive\Desktop\CLP_TP_FINAL`. La orientación docente aportada describe el conversor. El vínculo concreto con el trabajo final de carrera o la alternativa consensuada y la aceptación docente de reutilización deben registrarse cuando se confirmen.
 
 ## 2. Trazabilidad académica
 | Requisito (PDF, p. 1) | Solución | Evidencia de cierre |
@@ -22,10 +22,10 @@ Fuentes locales que el alumno debe colocar en `references/` sin modificar: `Trab
 | 9. Configurar y validar FPGA (omisión afecta nota) | JTAG + ILA | Captura de bytes reales; obligatorio como meta del proyecto |
 | 10. Última clase, exposición de 10 min | Presentación + demostración | Diapositivas y guion cronometrado; fecha exacta no suministrada |
 
-Entregables del PDF: informe PDF, HDL implementado (sin fuentes generadas por herramientas), C, presentación. Entregar bit/ELF/LTX opcionalmente en paquete de demostración separado, no mezclarlos con código fuente. Los resultados no existen todavía.
+Entregables académicos según el PDF docente: informe PDF, HDL implementado sin fuentes generadas por herramientas, C y presentación. Conservar bit/ELF/HDF/LTX para uso local en un paquete de demostración separado.
 
 ## 3. Alineación con el material docente
-Se extrajeron los 21 PDF del ZIP de clases. Referencias concretas para el agente:
+Los 21 PDF de clase incluyen las siguientes referencias.
 | Material | Aplicación y límites |
 |---|---|
 | lab1.pdf, introducción y pasos 1–2 | Arty Z7-010, ARM Cortex-A9, board preset, DDR3, Fixed IO, SDK. El laboratorio indica Vivado 2018.1; adaptar a 2018.3 instalado. |
@@ -42,20 +42,22 @@ Se extrajeron los 21 PDF del ZIP de clases. Referencias concretas para el agente
 
 El proyecto demuestra la integración aprendida en las prácticas sin copiar todos sus periféricos. No se afirma que las prácticas enseñen específicamente la FIFO MM→AXIS o ILA: son decisiones complementarias a la propuesta docente.
 
-## 4. Alcance congelado
-- Una placa Arty Z7-10, parte esperada xc7z010clg400-1 (verificar preset y dispositivo localmente).
-- Vivado 2018.3, ModelSim 2020.3, Xilinx SDK/XSCT 2018.3, standalone para ps7_cortexa9_0. No Vitis ni XSA.
-- VHDL-93 compatible (usar VHDL-2008 solo si el TB original lo requiere, documentar flags); C portable para BSP 2018.3.
-- Un IP propio empaquetado: `axis_to_spi`, con receptor AXIS y maestro SPI existente. No SPI Slave, retorno al PS, UART interactiva, DMA, interrupciones, FIFO propia, Linux, modo SPI dinámico, interfaz gráfica, almacenamiento persistente, hardware externo ni cambios al proyecto CLP.
-- UART PS opcional SOLO como consola de diagnóstico de salida si el preset/BSP lo permite; no es fuente de datos, no es criterio obligatorio. JTAG es la vía de programación y observación.
-- Usar un único dominio de reloj PL a 100 MHz como lab2. Conservar SPI a 500 kHz cambiando exclusivamente el generic HALF_PERIOD_CYCLES a 100. Si el preset no permite 100 MHz, detener y justificar cualquier desviación. No crear reloj SPI como clock interno de lógica.
-- SPI modo 0, MSB primero, 8 bits, CS activo bajo por byte, MISO fijo 0, RX sin uso. No conectar señales SPI a pines externos en el proyecto base; ILA prueba la salida interna digital, no la integridad eléctrica externa.
+## 4. Alcance aprobado
+- Arty Z7-10, parte `xc7z010clg400-1`, preset `digilentinc.com:arty-z7-10:part0:1.1`. Verificar identidad del objetivo antes de programar.
+- Vivado y Xilinx SDK/XSCT 2018.3, ModelSim Intel FPGA Starter Edition 2020.1, VHDL-93 y PowerShell nativo de Windows. C standalone para `ps7_cortexa9_0`.
+- PS7 5.5, GP0, AXI Interconnect 2.1, Processor System Reset 5.0, AXI FIFO MM S 4.2, IP propio `axis_to_spi` e ILA 6.2.
+- UART0 PS, MIO 14–15, 115200 baud, 8N1, recepción por polling. Aplicación con prueba automática de arranque y menú interactivo.
+- Un solo reloj PL de 100 MHz. `HALF_PERIOD_CYCLES=100` conserva 500 kHz. SCLK es una salida de datos del maestro en el dominio PL.
+- SPI modo 0, MSB primero, 8 bits, CS activo bajo por byte, MISO fijo a cero y RX sin uso. El ILA observa las salidas digitales internas.
+- Quedan fuera DMA, periférico UART personalizado, interrupciones, SPI Slave, retorno al PS, Linux, RTOS y persistencia en QSPI o SD.
 
 ## 5. Arquitectura física y funcional
 ```mermaid
 flowchart TD
  subgraph PS[PS Zynq]
  CPU[Cortex-A9: C standalone]
+ UART[PS UART0]
+ UART --> CPU
  end
  subgraph PL[PL 100 MHz]
  IC[AXI Interconnect]
@@ -75,17 +77,20 @@ flowchart TD
  RST -.-> IP
  end
  CPU -->|M_AXI_GP0 memory mapped| IC
+ Terminal[Terminal 115200 8N1] <-->|USB-UART| UART
  ILA -->|JTAG captura| PC[Vivado Hardware Manager]
 ```
-El ILA es observador paralelo y no un receptor SPI. El Cortex-A9 no genera AXIS directamente: escribe datos y longitud en la FIFO mapeada en memoria. No confundir `axi_fifo_mm_s` con `axis_data_fifo` (esta última no tiene interfaz MM para el procesador). Usar FIFO con TX data habilitado, RX y TX control stream deshabilitados si la versión local lo permite, AXI4-Lite MM 32 bits, store-and-forward, sin IRQ, profundidad estándar pequeña compatible. Si hay sidebands obligatorias, conectarlas explícitamente. No conectar interfaces activas a señales flotantes. Revisar configuración real 2018.3 y registrar VLNV/propiedades/pines antes de generar Tcl definitivo.
+El ILA observa en paralelo. El Cortex-A9 escribe datos y longitud por AXI4-Lite en `axi_fifo_mm_s:4.2`. Usar TX data habilitado, RX y TX control deshabilitados, datos de 32 bits, store-and-forward y profundidad 512. El máximo del perfil es 2032 bytes de longitud FIFO. El menú usa hasta 128 bytes de longitud FIFO en un solo paquete.
 
 ## 6. Contrato de datos
-Cada beat AXIS de 32 bits codifica exactamente un byte SPI en bits 7:0; bits 31:8 son padding cero generado por C, sin significado. No serializar los 32 bits. Para evitar depender de la longitud mínima de paquetes de la versión de FIFO, el software base usa un paquete de cuatro palabras de 32 bits = 16 bytes MM/AXIS por lote, que produce cuatro tramas SPI de un byte. No se trata de una trama SPI de 16 bytes. Patrón: 0xA5, 0x3C, 0x42, 0x81 (incluye patrones no simétricos para comprobar orden MSB). TLAST=1 en el cuarto beat; no determina CS, cada beat genera su propia trama. TKEEP=1111 y TSTRB=1111 si están presentes. El contrato excluye beats parciales y otros metadatos; no implementar parser de paquetes. Si se exponen TKEEP/TSTRB, documentar que todos los lanes son válidos y el IP solo interpreta el lane bajo. Si aparecen otros sidebands, verificar valores constantes/no utilizados compatibles con el estándar y registrar decisión. No descartar datos válidos silenciosamente dentro del contrato.
+Un beat AXIS completo de 32 bits equivale a una trama SPI de 8 bits. Usar `TDATA[7:0]` para el byte, con `TDATA[31:8]` reservados y escritos en cero. Para N bytes se escriben N palabras y se publica `TLR=4*N`. Un byte hex usa una palabra y TLR=4. Cada lote delimita su último beat con TLAST, independiente del CS de cada trama. El perfil FIFO confirmado expone TDATA, TVALID, TREADY y TLAST. Las palabras del contrato siempre son completas y el perfil no expone TKEEP, TSTRB, TID, TDEST ni TUSER.
+
+El lote automático es `A5 3C 42 96`, cuatro palabras y TLR=16. La inversión de orden de bits convertiría el último byte en `69`, lo que permite verificar MSB primero tanto en simulación como en ILA.
 
 ## 7. Interfaces RTL exactas propuestas
-`axis_adapter.vhd`: entradas `aclk`, `aresetn`, `s_axis_tdata(31 downto 0)`, `s_axis_tvalid`, `s_axis_tlast`, `spi_busy`, `spi_done`; salida `s_axis_tready`, `spi_tx_data(7 downto 0)`, `spi_start`. TKEEP/TSTRB entradas de 4 bits si el catálogo local las expone; fijar el contrato antes de codificar, no depender de inferencias del packager. TLAST se acepta pero no afecta a CS. VHDL-93: usar señal interna ready_i en lugar de leer un puerto out.
+`axis_adapter.vhd` recibe `aclk`, `aresetn`, `s_axis_tdata(31 downto 0)`, `s_axis_tvalid`, `s_axis_tlast`, `spi_busy` y `spi_done`. Salidas `s_axis_tready`, `spi_tx_data(7 downto 0)` y `spi_start`. TLAST no controla CS. En VHDL-93 usar señal interna para poder consultar TREADY.
 
-`axis_to_spi.vhd`: top empaquetado con `s_axis_aclk`, `s_axis_aresetn`, `s_axis_tdata[31:0]`, `s_axis_tvalid`, `s_axis_tready`, `s_axis_tlast`, sidebands según exploración; salidas `spi_sclk`, `spi_mosi`, `spi_cs_n`. Generic `HALF_PERIOD_CYCLES : integer := 100`. Instanciar adaptador y SPI; MISO => '0', rx_data => open. Para depuración, exponer `dbg_busy`, `dbg_done` si se desean probes explícitas; no modificar interfaz del maestro. Asociar S_AXIS a clock/reset en IP Packager y comprobar que Vivado muestra interfaz AXIS slave con 4 bytes por beat. Definir VLNV propio, por ejemplo `mys.local:user:axis_to_spi:1.0`.
+`axis_to_spi.vhd` expone `s_axis_aclk`, `s_axis_aresetn`, `s_axis_tdata[31:0]`, `s_axis_tvalid`, `s_axis_tready` y `s_axis_tlast`. Salidas `spi_sclk`, `spi_mosi`, `spi_cs_n`, `dbg_start`, `dbg_busy` y `dbg_done`. Generic `HALF_PERIOD_CYCLES : integer := 100`. Instanciar adaptador y maestro con MISO fijo a cero y `rx_data` abierto. Asociar `S_AXIS` esclava de 4 bytes a reloj y reset en IP Packager. Usar VLNV `mys.local:user:axis_to_spi:1.0`.
 
 FSM del adaptador:
 - IDLE: ready_i=1 únicamente fuera de reset y con spi_busy=0; aceptar en flanco ascendente con TVALID=1 y ready_i=1. Capturar TDATA(7:0), transitar a START_SPI.
@@ -95,7 +100,7 @@ FSM del adaptador:
 - Invariante: exactamente una trama SPI completa por handshake válido salvo reset; mismo orden, sin pérdida ni duplicación; solo un byte en vuelo.
 
 ## 8. Reutilización auditada del SPI
-Rutas canónicas dentro de CLP_TP_FINAL.zip:
+Rutas canónicas bajo el proyecto externo CLP_TP_FINAL:
 - `CLP_TP_FINAL/rtl/spi_master.vhd` SHA256 `7c243fc5073a66f177120f787a85ee6ae8dec3156bd61de1214b53c5e15ba7cf`.
 - `CLP_TP_FINAL/tb/tb_spi_master.vhd` SHA256 `4f83f9dbff978370e4aded74506b83f756c03ed24aa3abeb22699029954907ab`.
 Ambos coinciden byte a byte con `CLP_TP_FINAL/Entrega_CLP/SPI_FPGA_Codigo_Fuente/rtl/spi_master.vhd` y el TB equivalente. No extraer desde `build/`. El maestro importa ieee.std_logic_1164 y numeric_std; no depende de spi_demo_pkg. Puertos reales: clk, rst, start; tx_data[7:0]; spi_miso; spi_sclk, spi_mosi, spi_cs_n; rx_data[7:0]; busy, done. Generic original HALF_PERIOD_CYCLES=125, rango 2..65535; no modificar fuente para cambiarlo. El maestro detecta flanco de START; mientras ocupado descarta nuevos flancos. Estados IDLE, TRANSFER, CS_HOLD. TB original usa T=8 ns, D=125 por defecto, FULL_SUITE y WRONG_EXPECTED; mantenerlo como regresión original. Nuevos TB integrados usarán T=10 ns, D=100 para configuración final (pueden añadir caso rápido D=2).
@@ -103,48 +108,66 @@ Ambos coinciden byte a byte con `CLP_TP_FINAL/Entrega_CLP/SPI_FPGA_Codigo_Fuente
 Timing exacto verificado del RTL: si n0 acepta START, CS cae y MOSI presenta bit7; primera subida SCLK n0+D; última subida n0+15D; última bajada n0+16D; CS sube y DONE pulsa en n0+17D. A 100 MHz D=100: semiperíodo 1 us, SCLK 500 kHz, ocho pulsos en 16 us, CS activo 17 us = 1700 ciclos de reloj. En reposo SCLK=0, CS=1. No cambiar CS hold para ajustarlo a un dibujo conceptual.
 
 ## 9. Software C bare-metal
-Crear `main.c`, `spi_axis.c`, `spi_axis.h`. Usar driver `XLlFifo` del BSP instalado (no descargar versión moderna). Explorar `xllfifo.h`, `xllfifo.c`, ejemplos y xparameters.h generados para confirmar API, identificador y lookup/init correctos. Usar macros generadas, no dirección absoluta. Deshabilitar interrupciones del FIFO y limpiar estado inicial según driver. Verificar disponibilidad de cuatro palabras con polling acotado por timeout. Para cada lote escribir cuatro palabras con TxPutWord y después iTxSetLen(...,16); no escribir datos de lotes distintos sin publicar longitud. Esperar TX completion FIFO y comprobar errores según driver; limpiar eventos correspondientes. TX completion solo significa entrega a AXIS, no necesariamente fin de última trama SPI; no imprimir SPI PASS desde C sin evidencia ILA. Esperar intervalo aproximado de 1 s entre lotes usando BSP, o dejar aplicación detenida para disparar manualmente en depurador. Registrar error y detener si timeout; no bucles infinitos de espera salvo bucle principal de demostración. Diagnóstico UART salida opcional con `xil_printf`. El patrón debe repetirse para facilitar captura ILA. No usar interrupciones ni OS. Compilar para ps7_cortexa9_0 con SDK/XSCT 2018.3, BSP standalone y linker DDR generado; verificar ELF y símbolos.
+Crear el BSP standalone con el HDF generado y compilar para `ps7_cortexa9_0` con el linker DDR de la plataforma. Obtener IDs y macros de `xparameters.h` y verificar las firmas en el BSP real. La búsqueda de configuración FIFO local se llama `XLlFfio_LookupConfig`. Inicializar plataforma, FIFO y UART0. Usar polling de FIFO con esperas acotadas para vacancia de N palabras y finalización TX, comprobación de errores y limpieza de eventos. Escribir todas las palabras antes de publicar TLR. El mensaje de consola debe identificar la finalización de transferencia AXIS/FIFO. La finalización física se acredita con ILA.
+
+Ejecutar una sola vez el lote automático al arrancar. Después mostrar este menú en la UART PS a 115200 8N1 y esperar entrada por polling.
+
+```text
+AXIS TO SPI - FINAL PROJECT
+
+1. Run automatic transmission test
+2. Send hexadecimal byte
+3. Send ASCII string
+```
+
+La opción 1 repite el lote bajo demanda. La opción 2 valida exactamente dos dígitos hexadecimales. La opción 3 admite una cadena ASCII de hasta 32 caracteres y transmite sus bytes en orden. Manejar CR/LF de forma predecible y rechazar entradas inválidas sin enviar tramas. Durante el menú solo se transmite por petición. SDK puede devolver 0 tras ciertos errores. Exigir marcador final, logs de build y ELF recién generado con cabecera y símbolos verificados.
 
 ## 10. Integración Vivado y automatización
-Crear proyecto independiente, `build/` para salidas. Descubrir instalación y board preset compatible; usar Lab1 para DDR/FIXED_IO, preservar configuración de DDR real. Lab2: habilitar GP0, FCLK_CLK0=100 MHz, FCLK_RESET0_N. Conectar GP0 por AXI Interconnect a FIFO S_AXI, asignar dirección con Address Editor/Tcl; no fijar dirección en C. Processor System Reset: usar reloj FCLK_CLK0, configurar polaridad del reset PS activo bajo de acuerdo con propiedades reales, conectar locked conforme al flujo de Vivado, reset interconnect y peripheral adecuados; verificar reset sincronizado. Conectar todo el dominio AXI, FIFO, IP e ILA al mismo reloj. Empaquetar VHDL mediante ipx, actualizar catálogo, instanciar VLNV, validar BD y generar wrapper. Usar FIFO MM y no DMA. Exportar hardware HDF con bitstream mediante comando soportado 2018.3 (investigar `write_hwdef`, `write_sysdef` o flujo export hardware real; no inventar flags). Crear workspace SDK mediante XSCT `setws`, `createhw -hwspec`, `createapp -proc ps7_cortexa9_0 -os standalone`, `importsources`, `projects -build` según help local. Si SDK no está instalado, informar bloqueo sin sustituir por Vitis. Scripts parametrizados por ruta, ejecutables con espacios, sin paths absolutos hardcodeados, sin borrar proyectos ajenos.
+Crear el proyecto reproducible en `build/`. Aprovisionar el preset Digilent de Arty Z7-10 desde `d8d43ed9f3f7e367ee3de82782ed601d88305677`, verificar los tres hashes registrados y configurar `board.repoPaths` solo en la sesión Tcl. Aplicar el preset para DDR, FIXED_IO y UART0. Habilitar GP0 y FCLK0 a 100 MHz. Distribuir reloj y reset mediante el PS7 y Processor System Reset, con reset activo bajo para los periféricos y sincronizado al reloj PL.
+
+Empaquetar el IP con `S_AXIS` esclava de 4 bytes, reloj/reset asociados, y señales de depuración explícitas. Conectar GP0 por AXI Interconnect al S_AXI de la FIFO, asignar una dirección y validar el mapa. Verificar todas las conexiones y generar wrapper, síntesis, implementación, reports de timing/utilización/DRC, bitstream, LTX y HDF asociado. Para la sintaxis 2018.3 ver [flujo de herramientas de fase 0](results/toolchain_workflow.md) y [fuentes y hashes del preset](results/evidence/vivado/board_sources.txt).
 
 ## 11. ILA y captura
-ILA genérico con probes nativas, reloj 100 MHz. Probes mínimos: CS_n, SCLK, MOSI, TVALID, TREADY, TDATA[7:0] (o todo TDATA si simplifica), TLAST; opcionales BUSY/DONE. 4096 muestras iniciales, trigger flanco descendente CS_n, posición aproximada 256 para ver pretrigger y trama completa de 1700 ciclos. Para una captura de las cuatro tramas seguidas usar 8192 o 16384 con posición cercana al inicio (unas 6800 muestras más gaps; verificar recursos). Si 8192 no cabe, capturar cada trama por separado o reducir profundidad manteniendo evidencia de 8 pulsos completos. No aumentar frecuencia SPI ni modificar RTL solo para ahorrar ILA sin documentar. Revisar uso de BRAM y timing. Guardar `.ltx` asociado al mismo `.bit`, capturas reales PNG y, si posible, CSV exportado de ILA. Disparar antes de ejecutar C o aprovechar repetición; no reprogramar mientras captura. Verificar visualmente y/o decodificar offline MOSI en ocho flancos ascendentes con CS bajo. Registrar placa, fecha, versión, patrón, bit/ELF/LTX y logs. La captura real no prueba un receptor externo.
+Usar probes nativas con el reloj común de 100 MHz. Observar TDATA completo, TVALID, TREADY, TLAST, CS_n, SCLK, MOSI, START, BUSY y DONE, 41 bits en total. Preferir 8192 muestras si los recursos y el timing de la implementación lo permiten. Para el lote automático usar pretrigger aproximado de 256 muestras y disparar con el primer handshake de TDATA=`0x000000A5`. Cuatro tramas ocupan 6809 ciclos cuando los siguientes beats están disponibles. Para una sola trama disparar con CS_n descendente. Si quedan 4096 muestras, repetir capturas de segmentos que incluyan tramas completas.
+
+Armar ILA antes de arrancar el ELF para el lote de arranque. Desde el menú armar antes de enviar `96` por opción 2 y `HELLO` por opción 3. HELLO debe decodificarse como `48 45 4C 4C 4F`. Cinco tramas consecutivas requieren aproximadamente 8512 muestras aun sin pretrigger. Con 8192, disparar el primer segmento por handshake de `48` y el segundo por `4F`, armando antes de cada envío. Con 4096, disparar en `48` para los dos primeros bytes. Disparar en `4F` con aproximadamente 3500 muestras previas para los dos `4C` y luego con 256 muestras previas para la última trama completa.
+
+Guardar capturas reales, archivo ILA o CSV cuando sea práctico, log UART, placa/fecha y hashes asociados de `.bit`, `.ltx` y `.elf`. Verificar por decodificación de MOSI en ocho flancos ascendentes con CS bajo, orden de bytes, setup/hold de CS y frecuencia nominal. La evidencia corresponde al flujo digital interno.
 
 ## 12. Validación y criterios de aceptación
 | ID | Caso | Resultado obligatorio |
 |---|---|---|
-| S1 | TB original maestro | Suite original PASS; conservar logs y parámetros |
+| S1 | TB original maestro | Suite original PASS y fallo deliberado reconocido con código no cero mediante WRONG_EXPECTED. Conservar logs, transcripciones, WLF y parámetros. |
 | S2 | Adaptador sin TVALID, reset | Sin START, READY correcto, dato reset |
 | S3 | Handshake de una palabra | Captura lane bajo, un START de un ciclo, dato estable antes del flanco de inicio |
 | S4 | Backpressure | TVALID y dato mantenidos por emisor mientras TREADY=0, sin aceptación espuria; segundo beat solo tras DONE |
 | S5 | Reset durante WAIT y retorno | Aborto, CS alto y SCLK bajo tras reset; nueva transferencia válida sin restos |
-| S6 | IP completo, patrones A5,3C,42,81,00,FF | Scoreboard independiente reconstruye MOSI en flancos ascendentes; 8 subidas/bajadas por CS; orden, conteo y valores correctos |
+| S6 | IP completo, patrones A5,3C,42,96,00,FF | Scoreboard reconstruye MOSI en ocho flancos ascendentes, verifica ocho bajadas por CS y conserva conteo y orden. El caso 96 distingue el orden MSB. |
 | S7 | IP completo, beats consecutivos, TLAST 0/1 | Una trama por handshake, cero pérdida/duplicación; TLAST no cambia CS |
 | S8 | Timing real RTL a 100 MHz | Semiperíodo 100 ciclos, CS activo 1700 ciclos; mantener setup/hold |
 | S9 | Reset integrado durante trama | Trama abortada explícitamente, no contar como completa; recuperar con nuevo dato |
 | B1 | BD validado | Sin interfaces requeridas abiertas; reloj/reset y mapa correctos |
 | B2 | Síntesis e implementación | Runs finalizados, sin errores, DRC sin errores, timing cumplido (WNS/WHS no negativos, revisar unconstrained paths) |
 | B3 | Artefactos | bit, HDF, LTX, report_utilization, report_timing_summary, report_drc verificables |
-| C1 | SDK | C compilado y ELF real, warnings relevantes resueltos |
-| H1 | FPGA | Programación JTAG y ejecución C real; ILA muestra patrón previsto y 8 flancos por byte |
-| D1 | Entrega | PDF, HDL propio, C, presentación 10 min con resultados reales |
+| C1 | SDK | Startup y menú UART compilados con BSP generado. Revisar logs, marcador final y ELF nuevo para ARM con símbolos pertinentes. |
+| H1 | FPGA | Arty Z7-10 identificada y programada por JTAG volátil. ELF en Cortex-A9. ILA de A5 3C 42 96, hex 96 y ASCII HELLO. Verificar UART, bytes y orden, ocho pulsos por frame, CS y 500 kHz. |
+| D1 | Entrega | PDF, HDL propio, C, TB, scripts, guía de reproducción y presentación de 10 min con evidencia real. Bit, HDF, ELF y LTX locales separados. |
 
 TBs autoevaluables con assertions y watchdog finito, no solo mirar ondas. ModelSim debe devolver código distinto de cero si falla; verificar con caso negativo deliberado controlado, no incorporar error al RTL final. Generar scripts `.do` para batch y GUI, wave groups, logs y WLF; no requerir librerías Xilinx para TB RTL. Capturas de simulación mediante GUI o representación exportada de datos reales claramente etiquetada. No declarar PASS solo por exit code si faltan aserciones o marcador final. Guardar reportes de utilización del diseño completo (LUT, FF, BRAM, DSP y porcentaje) y, si disponible, jerarquía IP/ILA para separar sobrecoste debug. No inventar números.
 
 ## 13. Estructura y entregables
 ```
-references/                  # originales, solo lectura
+ClasesMicroArquitectura/      # originales, solo lectura
 rtl/spi_master.vhd           # copia exacta
 rtl/axis_adapter.vhd
 rtl/axis_to_spi.vhd
- tb/tb_spi_master.vhd        # copia exacta
- tb/tb_axis_adapter.vhd
- tb/tb_axis_to_spi.vhd
+tb/tb_spi_master.vhd         # copia exacta
+tb/tb_axis_adapter.vhd
+tb/tb_axis_to_spi.vhd
 software/main.c
 software/spi_axis.c
 software/spi_axis.h
-scripts/modelsim/run_all.do
+scripts/modelsim/Test-ModelSim.ps1
 scripts/modelsim/wave_*.do
 scripts/vivado/create_project.tcl
 scripts/vivado/package_ip.tcl
@@ -154,32 +177,38 @@ scripts/sdk/build_software.tcl
 scripts/hardware/             # JTAG/ILA si soportado localmente
 build/                        # generado, ignorado por git
 results/                      # logs, reportes y evidencias reales seleccionadas
- docs/Informe_TP_Final.pdf
- docs/Presentacion.pdf o pptx
+docs/Informe_TP_Final.pdf
+docs/Presentacion.pdf o pptx
 README.md
 AGENTS.md
 ```
 Los espacios de indentación del árbol son ilustrativos. Documentar comandos reales desde raíz, versiones, requisitos y cómo repetir desde checkout limpio. Informe académico: objetivo, arquitectura y autoría, AXIS/FSM/SPI, C, simulaciones individuales/integrada, implementación y recursos reales, captura física y conclusiones/limitaciones. Presentación: 1 min objetivo, 2 min arquitectura, 2 min protocolo/FSM, 2 min simulaciones, 2 min demostración ILA, 1 min resultados. Preparar explicación oral de diferencia AXI-Lite/AXIS, por qué FIFO, por qué backpressure, reset y muestreo. El alumno debe comprender y defender el trabajo.
 
 ## 14. Secuencia de ejecución local y gates
-0. Exploración sin editar: inventario OS/shell, rutas y versiones vivado/vsim/vcom/xsct, licencias, board files, disponibilidad de JTAG (solo detección); revisar PDFs/labs, extraer fuentes canónicas en temporal, verificar hashes, consultar catálogo y driver. Emitir `results/environment.md` con hechos, bloqueos y decisiones. No instalar ni actualizar herramientas sin autorización.
-1. RTL y pruebas: copiar maestro/TB, ejecutar regresión, implementar adaptador e integración, ejecutar S1–S9. No avanzar si fallan.
-2. IP/BD: empaquetar, crear proyecto y validar, revisar propiedades reales. Generar bit/HDF/LTX/reportes y comprobar B1–B3. No declarar cierre si timing falla.
-3. C: crear BSP/ELF, compilar C1. Scripts reproducibles.
-4. Hardware: requerir placa conectada y autorización del alumno antes de programar; no escribir flash no volátil. Inicializar PS según HDF/SDK (ps7_init/ps7_post_config cuando corresponda), descargar ELF, ejecutar y capturar ILA. Si no hay JTAG, marcar H1 pendiente y dar pasos exactos al alumno; nunca simular evidencia física.
-5. Entrega: preparar PDF/presentación solo con resultados reales; si H1 pendiente marcar claramente limitación, no declarar proyecto completo. Separar fuentes de artefactos generados. Validar ZIP final y entregar instrucciones de defensa.
+El alumno aprobó el alcance y autorizó la ejecución completa el 5 de diciembre de 2026. Cada fase requiere que se cumpla el gate anterior. Mantener evidencia persistente bajo `results/` y generados fuera del paquete académico de fuentes.
 
-Comandos orientativos, adaptar a OS y ejecutables detectados: `vsim -c -do scripts/modelsim/run_all.do`, `vivado -mode batch -source scripts/vivado/create_project.tcl`, `xsct scripts/sdk/build_software.tcl`. En Windows usar ejecutable/batch correspondiente, rutas entrecomilladas. No usar comandos modernos de Vitis. Registrar stdout/stderr, exit codes y archivos resultantes.
+| Fase | Entrada | Salida y evidencia |
+|---|---|---|
+| 0. Exploración | Fuentes originales y herramientas locales | Cinco informes históricos y comprobaciones de entorno, CLP, FIFO, SDK y Vivado. |
+| 1. RTL | Especificación 2.0 y fuentes CLP con hashes comprobados | S1–S9, TB original intacto y nuevos TB aprobados. Fallo deliberado con código distinto de cero. Logs, transcripciones y WLF persistentes. |
+| 2. Vivado | Gate de RTL y preset con hashes comprobados | B1–B3, BD válido, síntesis/implementación, timing, DRC y utilización revisados, bit/LTX/HDF. |
+| 3. C | HDF del gate anterior y SDK local | C1, app automática e interactiva compilada para Cortex-A9, BSP real y ELF nuevo validado. |
+| 4. Placa | Artefactos de los gates B3/C1 y objetivo Arty Z7-10 identificado | H1, programar FPGA por JTAG volátil, inicializar o resetear PS según necesidad, armar ILA y ejecutar ELF. Capturas de A5 3C 42 96, hex 96 y ASCII HELLO, con UART registrado. Identificar el puerto COM de la placa. |
+| 5. Entrega | Simulaciones, informes de build y evidencia física reales | D1, PDF académico, presentación de diez minutos, fuentes/tb/scripts y guía de reproducción. Artefactos bit/ELF/HDF/LTX para uso local por separado. |
 
-## 15. Decisiones abiertas solo de entorno
-No son preguntas de alcance: versión exacta de `axi_fifo_mm_s` y sidebands, VLNV de board preset local, rutas/licencias, versión de driver BSP, comandos HDF/XSCT disponibles, acceso JTAG y recursos ILA. Resolver por exploración local; no adivinar. Si incompatibilidad real impide FIFO estándar, proponer cambio acotado al alumno (puente MM→AXIS propio como último recurso, con TB y trazabilidad); no introducir DMA de forma unilateral. Si la placa no coincide, detener. El contrato, objetivos y alcance base permanecen fijados. El uso de 100 MHz sustituye la propuesta conversacional de 125 MHz para alinearse con lab2; el divisor se adapta sin modificar el maestro. El lote de cuatro beats sustituye el ejemplo de un beat por paquete para mayor compatibilidad con FIFO antiguas, conservando un byte SPI por beat. La fecha exacta de exposición y vínculo con carrera no fueron suministrados.
+En caso de fallo, conservar diagnóstico, corregir dentro del alcance y repetir la verificación que corresponda. Si la identidad del objetivo difiere, detener antes de programarlo. QSPI y SD quedan intactas. Registrar comandos, versiones, stdout/stderr, códigos de salida y artefactos.
+
+## 15. Pendientes y registro del alcance
+La instalación confirmada de ModelSim es 2020.1. El alcance aprobado incluye UART0 bidireccional por polling, paquetes de palabras completas, patrón `A5 3C 42 96` y ejecución de fases 1–5. El informe de disposición de fase 0 y sus registros describen el estado de la exploración al 2 de diciembre. Las decisiones aprobadas posteriormente están recogidas en esta especificación y en el [plan de implementación](results/implementation_plan.md).
+
+Quedan por medir recursos y timing del diseño completo, aplicar el BSP generado, comprobar identidad del objetivo JTAG y ejecutar las pruebas reales. Registrar el vínculo con el trabajo final de carrera o el consenso docente sobre alternativa, la aceptación docente de reutilización CLP y la fecha exacta de presentación cuando estén confirmados.
 
 ## 16. Referencias externas verificadas durante diseño
 - Arm IHI 0051A, AMBA AXI4-Stream, sección handshake: https://documentation-service.arm.com/static/60d5e2510320e92fa40b4788 — reglas de aceptación y estabilidad.
 - AMD UG1118 2018.3: https://docs.amd.com/v/u/2018.3-English/ug1118-vivado-creating-packaging-custom-ip — IP Packager.
 - AMD UG908 2018.3: https://docs.amd.com/v/u/2018.3-English/ug908-vivado-programming-debugging — ILA/JTAG.
 - AMD PG080: https://docs.amd.com/r/en-US/axi_fifo_mm_s/Core-Overview — función MM→AXIS; página actual es 4.3, NO prueba propiedades de versión 2018.3. Consultar product guide local de la versión instalada.
-- PG080 histórico v3.00a: https://docs.amd.com/api/khub/documents/yqmwX2s~dkZIIJpVkGOKAg/content — orden datos/longitud y restricción histórica de tamaño mínimo, motivo para lote 16 bytes; no asumir que aplica a la versión local.
+- PG080 4.2 documenta el perfil local TX y su registro de longitud. [Guía de producto](https://docs.amd.com/api/khub/documents/yY1YEOorubpU37Urif01_Q/content#page=28).
 - UG1208 XSCT 2018.3: https://docs.amd.com/api/khub/documents/6fJtIUigkHjy5p9acOJBTQ/content — createhw con HDF, createapp y projects -build.
 
-**Estado final de este documento:** especificación, no código implementado. No se han ejecutado Vivado, ModelSim, SDK ni hardware en esta sesión. Los resultados deben generarse en el equipo del alumno.
+La especificación fija requisitos y gates. Los resultados de cada fase se registran bajo `results/`.
