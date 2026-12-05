@@ -1,0 +1,1080 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Wed Dec  2 21:55:43 2026
+# Process ID: 30576
+# Current directory: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{f81427ea-1f53-4889-b4da-a85cdcc06a9a}/Temp/mys_vivado_2259efec
+# Command line: vivado.exe -mode batch -source probe.tcl -log probe.log -journal probe.jou
+# Log file: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{f81427ea-1f53-4889-b4da-a85cdcc06a9a}/Temp/mys_vivado_2259efec/probe.log
+# Journal file: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{f81427ea-1f53-4889-b4da-a85cdcc06a9a}/Temp/mys_vivado_2259efec\probe.jou
+#-----------------------------------------------------------
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at 'C'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source probe.tcl
+# if {[catch {
+#     puts "VERSION=[version]"
+#     puts "BPATH=[get_param board.repoPaths]"
+#     puts "BOARDS=[get_board_parts -quiet *arty*]"
+#     puts "PART=[get_parts -quiet xc7z010clg400-1]"
+#     puts "ZYNQ_PARTS=[llength [get_parts -filter {FAMILY == zynq}]]"
+#     puts "ACTIVE_PROJECT=[current_project -quiet]"
+#     create_project -in_memory -part xc7z010clg400-1
+#     foreach stem {processing_system7 axi_interconnect proc_sys_reset axi_fifo_mm_s ila} {
+#         puts "DEFS $stem = [get_ipdefs -all xilinx.com:ip:${stem}:*]"
+#         puts "CURRENT $stem = [get_ipdefs xilinx.com:ip:${stem}:*]"
+#     }
+#     foreach c {create_project apply_bd_automation generate_target make_wrapper write_hwdef write_sysdef write_debug_probes write_bitstream ipx::package_project ipx::add_bus_interface ipx::add_port_map ipx::associate_bus_interfaces ipx::save_core get_board_parts open_hw connect_hw_server get_hw_targets run_hw_ila wait_on_hw_ila upload_hw_ila write_hw_ila_data} {
+#         puts "COMMAND $c = [info commands $c]"
+#     }
+#     foreach c {write_hwdef write_sysdef write_debug_probes ipx::package_project ipx::associate_bus_interfaces write_hw_ila_data} {
+#         puts "HELP $c"; $c -help
+#     }
+#     create_bd_design catalog_probe
+#     foreach {cell def} {ps processing_system7:5.5 ic axi_interconnect:2.1 rst proc_sys_reset:5.0 fifo axi_fifo_mm_s:4.2 ila ila:6.2} {
+#         create_bd_cell -type ip -vlnv xilinx.com:ip:$def $cell
+#         set obj [get_bd_cells $cell]
+#         puts "INITIAL_CONFIG $cell"
+#         foreach key [lsort [list_property $obj]] {
+#             if {[string match CONFIG.* $key] && ($cell ni {ps ila} || [regexp -nocase {UART1|UART0|FPGA0|GP0|FCLK0|PROBE[0-9]_WIDTH|DATA_DEPTH|NUM_OF_PROBES|INPUT_PIPE_STAGES|EXT_RESET_HIGH} $key])} {
+#                 puts "$key=[get_property $key $obj]"
+#             }
+#         }
+#     }
+#     set fifo [get_bd_cells fifo]
+#     set_property -dict {CONFIG.C_USE_RX_DATA 0 CONFIG.C_USE_TX_CTRL 0 CONFIG.C_USE_TX_DATA 1} $fifo
+#     set_property CONFIG.C_TX_FIFO_DEPTH 512 $fifo
+#     foreach cell {ps ic rst fifo ila} {
+#         puts "INTERFACES $cell=[get_bd_intf_pins /$cell/*]"
+#         puts "PINS $cell=[get_bd_pins /$cell/*]"
+#     }
+#     foreach obj [get_bd_intf_pins fifo/*] {
+#         puts "FIFO_PROPERTY $obj"
+#         report_property $obj
+#     }
+#     foreach pin [get_bd_pins fifo/*] {
+#         puts "FIFO_PIN $pin [get_property DIR $pin] [get_property LEFT $pin]:[get_property RIGHT $pin]"
+#     }
+#     foreach b [get_board_parts -quiet *arty*] {
+#         puts "BOARD $b"; report_property $b
+#     }
+#     puts "PROBE_COMPLETED"
+# } error]} { puts stderr $error; puts stderr $::errorInfo; exit 2 }
+VERSION=Vivado v2018.3 (64-bit)
+SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+BPATH=
+BOARDS=
+PART=xc7z010clg400-1
+ZYNQ_PARTS=62
+ACTIVE_PROJECT=
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2018.3/data/ip'.
+DEFS processing_system7 = xilinx.com:ip:processing_system7:5.5
+CURRENT processing_system7 = xilinx.com:ip:processing_system7:5.5
+DEFS axi_interconnect = xilinx.com:ip:axi_interconnect:1.7 xilinx.com:ip:axi_interconnect:2.1
+CURRENT axi_interconnect = xilinx.com:ip:axi_interconnect:1.7
+DEFS proc_sys_reset = xilinx.com:ip:proc_sys_reset:5.0
+CURRENT proc_sys_reset = xilinx.com:ip:proc_sys_reset:5.0
+DEFS axi_fifo_mm_s = xilinx.com:ip:axi_fifo_mm_s:4.1 xilinx.com:ip:axi_fifo_mm_s:4.2
+CURRENT axi_fifo_mm_s = xilinx.com:ip:axi_fifo_mm_s:4.2
+DEFS ila = xilinx.com:ip:ila:6.2
+CURRENT ila = xilinx.com:ip:ila:6.2
+COMMAND create_project = create_project
+COMMAND apply_bd_automation = 
+COMMAND generate_target = generate_target
+COMMAND make_wrapper = make_wrapper
+COMMAND write_hwdef = write_hwdef
+COMMAND write_sysdef = write_sysdef
+COMMAND write_debug_probes = write_debug_probes
+COMMAND write_bitstream = write_bitstream
+COMMAND ipx::package_project = 
+COMMAND ipx::add_bus_interface = 
+COMMAND ipx::add_port_map = 
+COMMAND ipx::associate_bus_interfaces = 
+COMMAND ipx::save_core = 
+COMMAND get_board_parts = get_board_parts
+COMMAND open_hw = 
+COMMAND connect_hw_server = 
+COMMAND get_hw_targets = 
+COMMAND run_hw_ila = 
+COMMAND wait_on_hw_ila = 
+COMMAND upload_hw_ila = 
+COMMAND write_hw_ila_data = 
+HELP write_hwdef
+write_hwdef
+
+Description: 
+Writes hardware definition for use in the software development
+
+Syntax: 
+write_hwdef  [-force] [-quiet] [-verbose] <file>
+
+Returns: 
+success/failure status of applied action.
+
+Usage: 
+  Name        Description
+  -----------------------
+  [-force]    Overwrites the existing hardware definition file
+  [-quiet]    Ignore command errors
+  [-verbose]  Suspend message limits during command execution
+  <file>      Hardware definition file (Values: A filename with alphanumeric 
+              characters and .hwdef extention.) 
+
+Categories: 
+Project
+
+Description:
+
+  Writes a hardware definition (.hwdef) file for use in the software
+  development tools (SDK).
+
+  The write_hwdef command is intended to simplify the movement of designs
+  from the Vivado Design Suite to software development in SDK. This command
+  is run automatically by the Vivado Design Suite when generating the output
+  products for a top-level design that includes a block design with an
+  embedded processor like MicroBlaze, or Zynq-7000 SoC. Block designs are
+  created in the IP integrator of the Vivado Design Suite with the
+  create_bd_design command.
+
+  The write_hwdef command is run after place_design and creates a hardware
+  container file with .hwdef extension. The container file includes device
+  metadata and hardware design files.
+
+  The write_hwdef command returns nothing if successful, or an error if the
+  command fails.
+
+Arguments:
+
+  -force - (Optional) Overwrite and existing hardware definition file if one
+  exists. If this option is not specified, then the Vivado Design Suite will
+  not overwrite an existing file.
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+  <file> - (Required) Specify the name of the hardware definition file. The
+  file can include the path and file extension. The default file extension of
+  .hwdef is used if an extension is not specified.
+
+  Note: If the path is not specified as part of the file name, the file will
+  be written into the current working directory, or the directory from which
+  the tool was launched.
+
+Examples:
+
+  The following example creates the specified hardware definition file:
+
+    write_hwdef  -force C:/Data/ug940/lab1/zynq_design.hdf  
+    
+
+See Also:
+
+   *  create_bd_design
+   *  launch_sdk
+   *  write_sysdef
+HELP write_sysdef
+write_sysdef
+
+Description: 
+Writes hardware definition for use in the software development
+
+Syntax: 
+write_sysdef  [-force] [-hwdef <arg>] -bitfile <arg> [-meminfo <arg>] [-quiet]
+              [-verbose] <file>
+
+Returns: 
+success/failure status of applied action.
+
+Usage: 
+  Name        Description
+  -----------------------
+  [-force]    Overwrites the existing hardware definition file
+  [-hwdef]    Input Hardware definition file 
+  -bitfile    Bitstream file 
+  [-meminfo]  BRAM file 
+  [-quiet]    Ignore command errors
+  [-verbose]  Suspend message limits during command execution
+  <file>      System definition file (Values: A filename with alphanumeric 
+              characters and .sysdef extention.) 
+
+Categories: 
+Project
+
+Description:
+
+  Writes a post-implementation hardware definition of the open design,
+  including the generated bitstream, for use in the software development
+  tools (SDK).
+
+  The write_sysdef command, as well as the write_hwdef command, is intended
+  to simplify the movement of designs from the Vivado Design Suite to
+  software development in SDK. Both of these commands are run automatically
+  by the Vivado Design Suite when generating the output products for a
+  top-level design that includes a block design with an embedded processor
+  like MicroBlaze, or Zynq-7000 SoC. Block designs are created in the IP
+  integrator of the Vivado Design Suite with the create_bd_design command.
+
+  The write_hwdef command runs after place_design, and the write_sysdef
+  command runs after write_bitstream. The sysdef file includes all of the
+  contents of the hardware definition file created by the write_hwdef
+  command, with the addition of the bitstream (.bit) file and the memory map
+  information (.mmi).
+
+  The write_sysdef command returns nothing if successful, or an error if the
+  command fails.
+
+Arguments:
+
+  -force - (Optional) Overwrite and existing system definition file if one
+  exists. If this option is not specified, then the Vivado Design Suite will
+  not overwrite an existing file.
+
+  -hwdef <arg> - (Required) Specify the hardware definition file to include
+  in the system definition file.
+
+  -bitfile <arg> - (Required) Specify the bitstream file to include in the
+  system definition file.
+
+  -meminfo <arg> - (Optional) Specify the BRAM memory file to include in the
+  system definition file. This file can be either the memory map information
+  file (.mmi) written by the write_mem_info command, or the block memory map
+  file created by write_bmm.
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+  <file> - (Required) Specify the name of the system definition file to
+  write. The file can include the path and file extension. The default file
+  extension of .sysdef is used if an extension is not specified.
+
+  Note: If the path is not specified as part of the file name, the file will
+  be written into the current working directory, or the directory from which
+  the tool was launched.
+
+Examples:
+
+  The following example writes a system definition file from the specified
+  hardware definition file, including the bitfile and the block memory map as
+  specified:
+
+    write_sysdef -hwdef "C:/Data/ug940/lab1/zynq_design.hwdef" \  
+       -bitfile "C:/ug940/lab1/zynq_debug/zynq_debug.runs/impl_1/zynq_design.bit" \  
+       -meminfo "C:/ug940/lab1/zynq_debug/zynq_debug.runs/impl_1/zynq_design.mmi" \  
+        C:/Data/ug940/lab1/zynq_design.sysdef 
+    
+
+See Also:
+
+   *  create_bd_design
+   *  launch_sdk
+   *  place_design
+   *  write_bitstream
+   *  write_bmm
+   *  write_hwdef
+   *  write_mem_info
+HELP write_debug_probes
+write_debug_probes
+
+Description: 
+Write debug probes to a file
+
+Syntax: 
+write_debug_probes  [-cell <arg>] [-no_partial_ltxfile] [-force] [-quiet]
+                    [-verbose] <file>
+
+Returns: 
+name of the output file
+
+Usage: 
+  Name                   Description
+  ----------------------------------
+  [-cell]                Hierarchical name of the Reconfigurable Partition 
+                         Cell
+  [-no_partial_ltxfile]  Do not generate partial LTX files
+  [-force]               Overwrite existing file
+  [-quiet]               Ignore command errors
+  [-verbose]             Suspend message limits during command execution
+  <file>                 Debug probes file name (default extension is .ltx)
+
+Categories: 
+FileIO, Debug
+
+Description:
+
+  Writes a Vivado Design Suite logic analyzer probes file containing ILA
+  debug cores and signal probes added to the current design. The debug probes
+  data file typically has a .ltx file extension.
+
+  ILA cores are added to the design using the create_debug_core command. ILA
+  probes are added to the design using the create_debug_port command, and
+  connected to nets in your design using the connect_debug_port command.
+
+  The specific information and use of the debug probes file is described in
+  the Vivado Design Suite User Guide: Vivado Programming and Debugging
+  (UG908).
+
+Arguments:
+
+  -cell <arg> - (Optional) Specify the hierarchical name of a reconfigurable
+  partition cell to export a partial probe file.
+
+  -force - (Optional) Overwrite the specified file if it already exists.
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+  <file> - (Required) The file name of the debug probes file to write.
+
+  Note: If the path is not specified as part of the file name, the file will
+  be written into the current working directory, or the directory from which
+  the tool was launched.
+
+Examples:
+
+  The following example write a debug probe file from the current design:
+
+    write_debug_probes C:/Data/designProbes.ltx 
+    
+
+See Also:
+
+   *  create_debug_core
+   *  connect_debug_core
+   *  implement_debug_core
+HELP ipx::package_project
+ipx::package_project
+
+Description: 
+Package the current project
+
+Syntax: 
+ipx::package_project  [-root_dir <arg>] [-vendor <arg>] [-library <arg>]
+                      -taxonomy <args> [-generated_files] [-import_files]
+                      [-set_current <arg>] [-force]
+                      [-force_update_compile_order]
+                      [-archive_source_project <arg>] [-quiet] [-verbose]
+                      [<component>]
+
+Usage: 
+  Name                           Description
+  ------------------------------------------
+  [-root_dir]                    User specified root directory for 
+                                 component.xml
+  [-vendor]                      User specified vendor of the IP VLNV
+  [-library]                     User specified library of the IP VLNV
+  -taxonomy                      User specified taxonomy for the IP
+  [-generated_files]             If true, package XCI generated files
+  [-import_files]                If true, import remote IP files into the IP 
+                                 structure.
+  [-set_current]                 Set the core as the current core.
+  [-force]                       Override existing packaged component.xml.
+  [-force_update_compile_order]  Force the packager to invoke the old 
+                                 behaviour of reordering and disabling files 
+                                 as necessary (This will override a manually 
+                                 set compile order).
+  [-archive_source_project]      Archives the source project to be used when 
+                                 editing the IP later.
+  [-quiet]                       Ignore command errors
+  [-verbose]                     Suspend message limits during command 
+                                 execution
+  [<component>]                  Core object
+
+Categories: 
+IPServices
+HELP ipx::associate_bus_interfaces
+ipx::associate_bus_interfaces
+
+Description: 
+Assocate bus interfaces.
+
+Syntax: 
+ipx::associate_bus_interfaces  [-busif <arg>] -clock <arg> [-reset <arg>]
+                               [-clear] [-quiet] [-verbose] [<component>]
+
+Usage: 
+  Name           Description
+  --------------------------
+  [-busif]       Name of the bus interface which associates with a clock 
+                 domain. This is typically an AXI bus interface.
+  -clock         Name of the clock interface which associates with an AXI or 
+                 reset port.
+  [-reset]       Name of the reset port which associates with a clock 
+                 interface.
+  [-clear]       Clear existing association between specified interfaces.
+  [-quiet]       Ignore command errors
+  [-verbose]     Suspend message limits during command execution
+  [<component>]  Component object
+
+Categories: 
+
+HELP write_hw_ila_data
+write_hw_ila_data
+
+Description: 
+Write hardware ILA data to a file
+
+Syntax: 
+write_hw_ila_data  [-force] [-csv_file] [-vcd_file] [-quiet] [-verbose] <file>
+                   [<hw_ila_data>] [<hw_ila_data>]
+
+Returns: 
+Name of the output file
+
+Usage: 
+  Name             Description
+  ----------------------------
+  [-force]         Overwrite existing file
+  [-csv_file]      Export CSV format file only
+  [-vcd_file]      Export VCD format file only
+  [-quiet]         Ignore command errors
+  [-verbose]       Suspend message limits during command execution
+  <file>           hardware ILA data file name
+  [<hw_ila_data>]  hardware ILA data object
+                   Default: Current hardware ILA data
+
+Categories: 
+Hardware
+
+Description:
+
+  Write the ILA debug core sample data, stored in the specified hw_ila_data
+  object, to a binary file on the disk.
+
+  A hw_ila_data object is created when the hw_ila is triggered on the
+  hw_device, or by the upload_hw_ila_data command when moving the captured
+  data from the physical FPGA device, hw_device.
+
+  The write_hw_ila_data lets you write the data of the hw_ila_data object to
+  a binary file on the disk for later review. You can read the ILA debug core
+  data back into the Vivado logic analyzer using the read_hw_ila_data
+  command, which creates a new hw_ila_data object.
+
+  This command returns the name of the file written, or returns an error if
+  it fails.
+
+Arguments:
+
+  -force - (Optional) Overwrite an existing file of the same name if one
+  exists.
+
+  -csv_file - (Optional) Export a comma-separated values (CSV) file only.
+  This configures the write_hw_ila_data command to export the ILA data in the
+  form of a CSV file that can be used to import into a spreadsheet or
+  third-party application, rather than the default binary ILA file format.
+
+  -vcd_file - (Optional) Export a value change dump (VCD) file only. This
+  configures the write_hw_ila_data command to export the ILA data in the form
+  of a VCD file that can be used to import into a third-party application or
+  viewer, rather than the default binary ILA file format.
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+  <file> - (Required) The filename of the ILA data file to write. The default
+  file extension for an ILA data file is .ila. The default file extension for
+  -csv_file is .csv, and for -vcd_file is .vcd.
+
+  Note: If the path is not specified as part of the file name, the file will
+  be written into the current working directory, or the directory from which
+  the tool was launched.
+
+  <hw_ila_data> - (Optional) The hardware ILA data to write to the specified
+  file. The hw_ila_data must be specified as an object, as returned by the
+  get_hw_ila_datas or the current_hw_ila_data commands. If no hw_ila_data
+  object is specified, the current hw_ila_data is written to the specified
+  file.
+
+Example:
+
+  The following example uploads the data from the hw_ila debug core into a
+  hw_ila_data object, and then writes that data object to the specified ILA
+  data file, overwriting an existing file if one exists:
+
+    write_hw_ila_data -force design1_ila_data [upload_hw_ila_data hw_ila_1] 
+    
+
+  This example triggers the hw_ila, then writes the captured hw_ila_data to a
+  CSV file:
+
+    run_hw_ila hw_ila_1  
+    write_hw_ila_data -csv_file C:/Data/design1_ila_data [current_hw_ila_data] 
+    
+
+See Also:
+
+   *  current_hw_ila
+   *  current_hw_ila_data
+   *  get_hw_ilas
+   *  get_hw_ila_datas
+   *  run_hw_ila
+   *  upload_hw_ila_data
+   *  wait_on_hw_ila
+Wrote  : <C:\Users\mnnun\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{f81427ea-1f53-4889-b4da-a85cdcc06a9a}\Temp\mys_vivado_2259efec\.srcs\sources_1\bd\catalog_probe\catalog_probe.bd> 
+INITIAL_CONFIG ps
+CONFIG.PCW_ACT_FPGA0_PERIPHERAL_FREQMHZ=50.000000
+CONFIG.PCW_EN_EMIO_MODEM_UART0=0
+CONFIG.PCW_EN_EMIO_MODEM_UART1=0
+CONFIG.PCW_EN_EMIO_UART0=0
+CONFIG.PCW_EN_EMIO_UART1=0
+CONFIG.PCW_EN_MODEM_UART0=0
+CONFIG.PCW_EN_MODEM_UART1=0
+CONFIG.PCW_EN_UART0=0
+CONFIG.PCW_EN_UART1=0
+CONFIG.PCW_FCLK0_PERIPHERAL_CLKSRC=IO PLL
+CONFIG.PCW_FCLK0_PERIPHERAL_DIVISOR0=8
+CONFIG.PCW_FCLK0_PERIPHERAL_DIVISOR1=4
+CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ=50
+CONFIG.PCW_FPGA_FCLK0_ENABLE=1
+CONFIG.PCW_GP0_EN_MODIFIABLE_TXN=1
+CONFIG.PCW_GP0_NUM_READ_THREADS=4
+CONFIG.PCW_GP0_NUM_WRITE_THREADS=4
+CONFIG.PCW_M_AXI_GP0_ENABLE_STATIC_REMAP=0
+CONFIG.PCW_M_AXI_GP0_FREQMHZ=10
+CONFIG.PCW_M_AXI_GP0_ID_WIDTH=12
+CONFIG.PCW_M_AXI_GP0_SUPPORT_NARROW_BURST=0
+CONFIG.PCW_M_AXI_GP0_THREAD_ID_WIDTH=12
+CONFIG.PCW_P2F_UART0_INTR=0
+CONFIG.PCW_P2F_UART1_INTR=0
+CONFIG.PCW_S_AXI_GP0_FREQMHZ=10
+CONFIG.PCW_S_AXI_GP0_ID_WIDTH=6
+CONFIG.PCW_UART0_BASEADDR=0xE0000000
+CONFIG.PCW_UART0_BAUD_RATE=115200
+CONFIG.PCW_UART0_GRP_FULL_ENABLE=0
+CONFIG.PCW_UART0_GRP_FULL_IO=<Select>
+CONFIG.PCW_UART0_HIGHADDR=0xE0000FFF
+CONFIG.PCW_UART0_PERIPHERAL_ENABLE=0
+CONFIG.PCW_UART0_UART0_IO=<Select>
+CONFIG.PCW_UART1_BASEADDR=0xE0001000
+CONFIG.PCW_UART1_BAUD_RATE=115200
+CONFIG.PCW_UART1_GRP_FULL_ENABLE=0
+CONFIG.PCW_UART1_GRP_FULL_IO=<Select>
+CONFIG.PCW_UART1_HIGHADDR=0xE0001FFF
+CONFIG.PCW_UART1_PERIPHERAL_ENABLE=0
+CONFIG.PCW_UART1_UART1_IO=<Select>
+CONFIG.PCW_USE_M_AXI_GP0=1
+CONFIG.PCW_USE_S_AXI_GP0=0
+INITIAL_CONFIG ic
+CONFIG.Component_Name=catalog_probe_ic_0
+CONFIG.ENABLE_ADVANCED_OPTIONS=0
+CONFIG.ENABLE_PROTOCOL_CHECKERS=0
+CONFIG.M00_HAS_DATA_FIFO=0
+CONFIG.M00_HAS_REGSLICE=0
+CONFIG.M00_ISSUANCE=0
+CONFIG.M00_SECURE=0
+CONFIG.M01_HAS_DATA_FIFO=0
+CONFIG.M01_HAS_REGSLICE=0
+CONFIG.M01_ISSUANCE=0
+CONFIG.M01_SECURE=0
+CONFIG.M02_HAS_DATA_FIFO=0
+CONFIG.M02_HAS_REGSLICE=0
+CONFIG.M02_ISSUANCE=0
+CONFIG.M02_SECURE=0
+CONFIG.M03_HAS_DATA_FIFO=0
+CONFIG.M03_HAS_REGSLICE=0
+CONFIG.M03_ISSUANCE=0
+CONFIG.M03_SECURE=0
+CONFIG.M04_HAS_DATA_FIFO=0
+CONFIG.M04_HAS_REGSLICE=0
+CONFIG.M04_ISSUANCE=0
+CONFIG.M04_SECURE=0
+CONFIG.M05_HAS_DATA_FIFO=0
+CONFIG.M05_HAS_REGSLICE=0
+CONFIG.M05_ISSUANCE=0
+CONFIG.M05_SECURE=0
+CONFIG.M06_HAS_DATA_FIFO=0
+CONFIG.M06_HAS_REGSLICE=0
+CONFIG.M06_ISSUANCE=0
+CONFIG.M06_SECURE=0
+CONFIG.M07_HAS_DATA_FIFO=0
+CONFIG.M07_HAS_REGSLICE=0
+CONFIG.M07_ISSUANCE=0
+CONFIG.M07_SECURE=0
+CONFIG.M08_HAS_DATA_FIFO=0
+CONFIG.M08_HAS_REGSLICE=0
+CONFIG.M08_ISSUANCE=0
+CONFIG.M08_SECURE=0
+CONFIG.M09_HAS_DATA_FIFO=0
+CONFIG.M09_HAS_REGSLICE=0
+CONFIG.M09_ISSUANCE=0
+CONFIG.M09_SECURE=0
+CONFIG.M10_HAS_DATA_FIFO=0
+CONFIG.M10_HAS_REGSLICE=0
+CONFIG.M10_ISSUANCE=0
+CONFIG.M10_SECURE=0
+CONFIG.M11_HAS_DATA_FIFO=0
+CONFIG.M11_HAS_REGSLICE=0
+CONFIG.M11_ISSUANCE=0
+CONFIG.M11_SECURE=0
+CONFIG.M12_HAS_DATA_FIFO=0
+CONFIG.M12_HAS_REGSLICE=0
+CONFIG.M12_ISSUANCE=0
+CONFIG.M12_SECURE=0
+CONFIG.M13_HAS_DATA_FIFO=0
+CONFIG.M13_HAS_REGSLICE=0
+CONFIG.M13_ISSUANCE=0
+CONFIG.M13_SECURE=0
+CONFIG.M14_HAS_DATA_FIFO=0
+CONFIG.M14_HAS_REGSLICE=0
+CONFIG.M14_ISSUANCE=0
+CONFIG.M14_SECURE=0
+CONFIG.M15_HAS_DATA_FIFO=0
+CONFIG.M15_HAS_REGSLICE=0
+CONFIG.M15_ISSUANCE=0
+CONFIG.M15_SECURE=0
+CONFIG.M16_HAS_DATA_FIFO=0
+CONFIG.M16_HAS_REGSLICE=0
+CONFIG.M16_ISSUANCE=0
+CONFIG.M16_SECURE=0
+CONFIG.M17_HAS_DATA_FIFO=0
+CONFIG.M17_HAS_REGSLICE=0
+CONFIG.M17_ISSUANCE=0
+CONFIG.M17_SECURE=0
+CONFIG.M18_HAS_DATA_FIFO=0
+CONFIG.M18_HAS_REGSLICE=0
+CONFIG.M18_ISSUANCE=0
+CONFIG.M18_SECURE=0
+CONFIG.M19_HAS_DATA_FIFO=0
+CONFIG.M19_HAS_REGSLICE=0
+CONFIG.M19_ISSUANCE=0
+CONFIG.M19_SECURE=0
+CONFIG.M20_HAS_DATA_FIFO=0
+CONFIG.M20_HAS_REGSLICE=0
+CONFIG.M20_ISSUANCE=0
+CONFIG.M20_SECURE=0
+CONFIG.M21_HAS_DATA_FIFO=0
+CONFIG.M21_HAS_REGSLICE=0
+CONFIG.M21_ISSUANCE=0
+CONFIG.M21_SECURE=0
+CONFIG.M22_HAS_DATA_FIFO=0
+CONFIG.M22_HAS_REGSLICE=0
+CONFIG.M22_ISSUANCE=0
+CONFIG.M22_SECURE=0
+CONFIG.M23_HAS_DATA_FIFO=0
+CONFIG.M23_HAS_REGSLICE=0
+CONFIG.M23_ISSUANCE=0
+CONFIG.M23_SECURE=0
+CONFIG.M24_HAS_DATA_FIFO=0
+CONFIG.M24_HAS_REGSLICE=0
+CONFIG.M24_ISSUANCE=0
+CONFIG.M24_SECURE=0
+CONFIG.M25_HAS_DATA_FIFO=0
+CONFIG.M25_HAS_REGSLICE=0
+CONFIG.M25_ISSUANCE=0
+CONFIG.M25_SECURE=0
+CONFIG.M26_HAS_DATA_FIFO=0
+CONFIG.M26_HAS_REGSLICE=0
+CONFIG.M26_ISSUANCE=0
+CONFIG.M26_SECURE=0
+CONFIG.M27_HAS_DATA_FIFO=0
+CONFIG.M27_HAS_REGSLICE=0
+CONFIG.M27_ISSUANCE=0
+CONFIG.M27_SECURE=0
+CONFIG.M28_HAS_DATA_FIFO=0
+CONFIG.M28_HAS_REGSLICE=0
+CONFIG.M28_ISSUANCE=0
+CONFIG.M28_SECURE=0
+CONFIG.M29_HAS_DATA_FIFO=0
+CONFIG.M29_HAS_REGSLICE=0
+CONFIG.M29_ISSUANCE=0
+CONFIG.M29_SECURE=0
+CONFIG.M30_HAS_DATA_FIFO=0
+CONFIG.M30_HAS_REGSLICE=0
+CONFIG.M30_ISSUANCE=0
+CONFIG.M30_SECURE=0
+CONFIG.M31_HAS_DATA_FIFO=0
+CONFIG.M31_HAS_REGSLICE=0
+CONFIG.M31_ISSUANCE=0
+CONFIG.M31_SECURE=0
+CONFIG.M32_HAS_DATA_FIFO=0
+CONFIG.M32_HAS_REGSLICE=0
+CONFIG.M32_ISSUANCE=0
+CONFIG.M32_SECURE=0
+CONFIG.M33_HAS_DATA_FIFO=0
+CONFIG.M33_HAS_REGSLICE=0
+CONFIG.M33_ISSUANCE=0
+CONFIG.M33_SECURE=0
+CONFIG.M34_HAS_DATA_FIFO=0
+CONFIG.M34_HAS_REGSLICE=0
+CONFIG.M34_ISSUANCE=0
+CONFIG.M34_SECURE=0
+CONFIG.M35_HAS_DATA_FIFO=0
+CONFIG.M35_HAS_REGSLICE=0
+CONFIG.M35_ISSUANCE=0
+CONFIG.M35_SECURE=0
+CONFIG.M36_HAS_DATA_FIFO=0
+CONFIG.M36_HAS_REGSLICE=0
+CONFIG.M36_ISSUANCE=0
+CONFIG.M36_SECURE=0
+CONFIG.M37_HAS_DATA_FIFO=0
+CONFIG.M37_HAS_REGSLICE=0
+CONFIG.M37_ISSUANCE=0
+CONFIG.M37_SECURE=0
+CONFIG.M38_HAS_DATA_FIFO=0
+CONFIG.M38_HAS_REGSLICE=0
+CONFIG.M38_ISSUANCE=0
+CONFIG.M38_SECURE=0
+CONFIG.M39_HAS_DATA_FIFO=0
+CONFIG.M39_HAS_REGSLICE=0
+CONFIG.M39_ISSUANCE=0
+CONFIG.M39_SECURE=0
+CONFIG.M40_HAS_DATA_FIFO=0
+CONFIG.M40_HAS_REGSLICE=0
+CONFIG.M40_ISSUANCE=0
+CONFIG.M40_SECURE=0
+CONFIG.M41_HAS_DATA_FIFO=0
+CONFIG.M41_HAS_REGSLICE=0
+CONFIG.M41_ISSUANCE=0
+CONFIG.M41_SECURE=0
+CONFIG.M42_HAS_DATA_FIFO=0
+CONFIG.M42_HAS_REGSLICE=0
+CONFIG.M42_ISSUANCE=0
+CONFIG.M42_SECURE=0
+CONFIG.M43_HAS_DATA_FIFO=0
+CONFIG.M43_HAS_REGSLICE=0
+CONFIG.M43_ISSUANCE=0
+CONFIG.M43_SECURE=0
+CONFIG.M44_HAS_DATA_FIFO=0
+CONFIG.M44_HAS_REGSLICE=0
+CONFIG.M44_ISSUANCE=0
+CONFIG.M44_SECURE=0
+CONFIG.M45_HAS_DATA_FIFO=0
+CONFIG.M45_HAS_REGSLICE=0
+CONFIG.M45_ISSUANCE=0
+CONFIG.M45_SECURE=0
+CONFIG.M46_HAS_DATA_FIFO=0
+CONFIG.M46_HAS_REGSLICE=0
+CONFIG.M46_ISSUANCE=0
+CONFIG.M46_SECURE=0
+CONFIG.M47_HAS_DATA_FIFO=0
+CONFIG.M47_HAS_REGSLICE=0
+CONFIG.M47_ISSUANCE=0
+CONFIG.M47_SECURE=0
+CONFIG.M48_HAS_DATA_FIFO=0
+CONFIG.M48_HAS_REGSLICE=0
+CONFIG.M48_ISSUANCE=0
+CONFIG.M48_SECURE=0
+CONFIG.M49_HAS_DATA_FIFO=0
+CONFIG.M49_HAS_REGSLICE=0
+CONFIG.M49_ISSUANCE=0
+CONFIG.M49_SECURE=0
+CONFIG.M50_HAS_DATA_FIFO=0
+CONFIG.M50_HAS_REGSLICE=0
+CONFIG.M50_ISSUANCE=0
+CONFIG.M50_SECURE=0
+CONFIG.M51_HAS_DATA_FIFO=0
+CONFIG.M51_HAS_REGSLICE=0
+CONFIG.M51_ISSUANCE=0
+CONFIG.M51_SECURE=0
+CONFIG.M52_HAS_DATA_FIFO=0
+CONFIG.M52_HAS_REGSLICE=0
+CONFIG.M52_ISSUANCE=0
+CONFIG.M52_SECURE=0
+CONFIG.M53_HAS_DATA_FIFO=0
+CONFIG.M53_HAS_REGSLICE=0
+CONFIG.M53_ISSUANCE=0
+CONFIG.M53_SECURE=0
+CONFIG.M54_HAS_DATA_FIFO=0
+CONFIG.M54_HAS_REGSLICE=0
+CONFIG.M54_ISSUANCE=0
+CONFIG.M54_SECURE=0
+CONFIG.M55_HAS_DATA_FIFO=0
+CONFIG.M55_HAS_REGSLICE=0
+CONFIG.M55_ISSUANCE=0
+CONFIG.M55_SECURE=0
+CONFIG.M56_HAS_DATA_FIFO=0
+CONFIG.M56_HAS_REGSLICE=0
+CONFIG.M56_ISSUANCE=0
+CONFIG.M56_SECURE=0
+CONFIG.M57_HAS_DATA_FIFO=0
+CONFIG.M57_HAS_REGSLICE=0
+CONFIG.M57_ISSUANCE=0
+CONFIG.M57_SECURE=0
+CONFIG.M58_HAS_DATA_FIFO=0
+CONFIG.M58_HAS_REGSLICE=0
+CONFIG.M58_ISSUANCE=0
+CONFIG.M58_SECURE=0
+CONFIG.M59_HAS_DATA_FIFO=0
+CONFIG.M59_HAS_REGSLICE=0
+CONFIG.M59_ISSUANCE=0
+CONFIG.M59_SECURE=0
+CONFIG.M60_HAS_DATA_FIFO=0
+CONFIG.M60_HAS_REGSLICE=0
+CONFIG.M60_ISSUANCE=0
+CONFIG.M60_SECURE=0
+CONFIG.M61_HAS_DATA_FIFO=0
+CONFIG.M61_HAS_REGSLICE=0
+CONFIG.M61_ISSUANCE=0
+CONFIG.M61_SECURE=0
+CONFIG.M62_HAS_DATA_FIFO=0
+CONFIG.M62_HAS_REGSLICE=0
+CONFIG.M62_ISSUANCE=0
+CONFIG.M62_SECURE=0
+CONFIG.M63_HAS_DATA_FIFO=0
+CONFIG.M63_HAS_REGSLICE=0
+CONFIG.M63_ISSUANCE=0
+CONFIG.M63_SECURE=0
+CONFIG.NUM_MI=2
+CONFIG.NUM_SI=1
+CONFIG.PCHK_MAX_RD_BURSTS=2
+CONFIG.PCHK_MAX_WR_BURSTS=2
+CONFIG.PCHK_WAITS=0
+CONFIG.S00_ARB_PRIORITY=0
+CONFIG.S00_HAS_DATA_FIFO=0
+CONFIG.S00_HAS_REGSLICE=0
+CONFIG.S01_ARB_PRIORITY=0
+CONFIG.S01_HAS_DATA_FIFO=0
+CONFIG.S01_HAS_REGSLICE=0
+CONFIG.S02_ARB_PRIORITY=0
+CONFIG.S02_HAS_DATA_FIFO=0
+CONFIG.S02_HAS_REGSLICE=0
+CONFIG.S03_ARB_PRIORITY=0
+CONFIG.S03_HAS_DATA_FIFO=0
+CONFIG.S03_HAS_REGSLICE=0
+CONFIG.S04_ARB_PRIORITY=0
+CONFIG.S04_HAS_DATA_FIFO=0
+CONFIG.S04_HAS_REGSLICE=0
+CONFIG.S05_ARB_PRIORITY=0
+CONFIG.S05_HAS_DATA_FIFO=0
+CONFIG.S05_HAS_REGSLICE=0
+CONFIG.S06_ARB_PRIORITY=0
+CONFIG.S06_HAS_DATA_FIFO=0
+CONFIG.S06_HAS_REGSLICE=0
+CONFIG.S07_ARB_PRIORITY=0
+CONFIG.S07_HAS_DATA_FIFO=0
+CONFIG.S07_HAS_REGSLICE=0
+CONFIG.S08_ARB_PRIORITY=0
+CONFIG.S08_HAS_DATA_FIFO=0
+CONFIG.S08_HAS_REGSLICE=0
+CONFIG.S09_ARB_PRIORITY=0
+CONFIG.S09_HAS_DATA_FIFO=0
+CONFIG.S09_HAS_REGSLICE=0
+CONFIG.S10_ARB_PRIORITY=0
+CONFIG.S10_HAS_DATA_FIFO=0
+CONFIG.S10_HAS_REGSLICE=0
+CONFIG.S11_ARB_PRIORITY=0
+CONFIG.S11_HAS_DATA_FIFO=0
+CONFIG.S11_HAS_REGSLICE=0
+CONFIG.S12_ARB_PRIORITY=0
+CONFIG.S12_HAS_DATA_FIFO=0
+CONFIG.S12_HAS_REGSLICE=0
+CONFIG.S13_ARB_PRIORITY=0
+CONFIG.S13_HAS_DATA_FIFO=0
+CONFIG.S13_HAS_REGSLICE=0
+CONFIG.S14_ARB_PRIORITY=0
+CONFIG.S14_HAS_DATA_FIFO=0
+CONFIG.S14_HAS_REGSLICE=0
+CONFIG.S15_ARB_PRIORITY=0
+CONFIG.S15_HAS_DATA_FIFO=0
+CONFIG.S15_HAS_REGSLICE=0
+CONFIG.STRATEGY=0
+CONFIG.SYNCHRONIZATION_STAGES=3
+CONFIG.XBAR_DATA_WIDTH=32
+INITIAL_CONFIG rst
+CONFIG.C_AUX_RESET_HIGH=1
+CONFIG.C_AUX_RST_WIDTH=4
+CONFIG.C_EXT_RESET_HIGH=1
+CONFIG.C_EXT_RST_WIDTH=4
+CONFIG.C_NUM_BUS_RST=1
+CONFIG.C_NUM_INTERCONNECT_ARESETN=1
+CONFIG.C_NUM_PERP_ARESETN=1
+CONFIG.C_NUM_PERP_RST=1
+CONFIG.Component_Name=catalog_probe_rst_0
+CONFIG.RESET_BOARD_INTERFACE=Custom
+CONFIG.USE_BOARD_FLOW=false
+INITIAL_CONFIG fifo
+CONFIG.C_AXI4_BASEADDR=0x80001000
+CONFIG.C_AXI4_HIGHADDR=0x80002FFF
+CONFIG.C_AXIS_TDEST_WIDTH=4
+CONFIG.C_AXIS_TID_WIDTH=4
+CONFIG.C_AXIS_TUSER_WIDTH=4
+CONFIG.C_AXI_STR_RXD_PROTOCOL=XIL_AXI_STREAM_ETH_DATA
+CONFIG.C_AXI_STR_RXD_TDATA_WIDTH=32
+CONFIG.C_AXI_STR_TXC_PROTOCOL=XIL_AXI_STREAM_ETH_CTRL
+CONFIG.C_AXI_STR_TXC_TDATA_WIDTH=32
+CONFIG.C_AXI_STR_TXD_PROTOCOL=XIL_AXI_STREAM_ETH_DATA
+CONFIG.C_AXI_STR_TXD_TDATA_WIDTH=32
+CONFIG.C_BASEADDR=0x80000000
+CONFIG.C_DATA_INTERFACE_TYPE=0
+CONFIG.C_HAS_AXIS_TDEST=false
+CONFIG.C_HAS_AXIS_TID=false
+CONFIG.C_HAS_AXIS_TKEEP=false
+CONFIG.C_HAS_AXIS_TSTRB=false
+CONFIG.C_HAS_AXIS_TUSER=false
+CONFIG.C_HIGHADDR=0x80000FFF
+CONFIG.C_RX_FIFO_DEPTH=512
+CONFIG.C_RX_FIFO_PE_THRESHOLD=5
+CONFIG.C_RX_FIFO_PF_THRESHOLD=507
+CONFIG.C_SELECT_XPM=0
+CONFIG.C_S_AXI4_DATA_WIDTH=32
+CONFIG.C_S_AXI_ADDR_WIDTH=32
+CONFIG.C_S_AXI_DATA_WIDTH=32
+CONFIG.C_S_AXI_ID_WIDTH=4
+CONFIG.C_S_AXI_PROTOCOL=AXI4LITE
+CONFIG.C_TX_FIFO_DEPTH=512
+CONFIG.C_TX_FIFO_PE_THRESHOLD=5
+CONFIG.C_TX_FIFO_PF_THRESHOLD=507
+CONFIG.C_USE_RX_CUT_THROUGH=false
+CONFIG.C_USE_RX_DATA=1
+CONFIG.C_USE_TX_CTRL=1
+CONFIG.C_USE_TX_CUT_THROUGH=0
+CONFIG.C_USE_TX_DATA=1
+CONFIG.Component_Name=catalog_probe_fifo_0
+INFO: [xilinx.com:ip:ila:6.2-6] /ila: Xilinx recommends using the System ILA IP in IP Integrator. The System ILA IP is functionally equivalent to an ILA and offers additional benefits in debugging interfaces both within IP Integrator and the Hardware Manager. Consult the Programming and Debug User Guide UG908 for further details.
+INITIAL_CONFIG ila
+CONFIG.C_DATA_DEPTH=1024
+CONFIG.C_INPUT_PIPE_STAGES=0
+CONFIG.C_NUM_OF_PROBES=44
+CONFIG.C_PROBE0_WIDTH=1
+CONFIG.C_PROBE1_WIDTH=1
+CONFIG.C_PROBE2_WIDTH=1
+CONFIG.C_PROBE3_WIDTH=1
+CONFIG.C_PROBE4_WIDTH=1
+CONFIG.C_PROBE5_WIDTH=1
+CONFIG.C_PROBE6_WIDTH=1
+CONFIG.C_PROBE7_WIDTH=1
+CONFIG.C_PROBE8_WIDTH=1
+CONFIG.C_PROBE9_WIDTH=1
+INTERFACES ps=/ps/DDR /ps/FIXED_IO /ps/M_AXI_GP0
+PINS ps=/ps/DDR_Addr /ps/DDR_BankAddr /ps/DDR_CAS_n /ps/DDR_CKE /ps/DDR_CS_n /ps/DDR_Clk /ps/DDR_Clk_n /ps/DDR_DM /ps/DDR_DQ /ps/DDR_DQS /ps/DDR_DQS_n /ps/DDR_DRSTB /ps/DDR_ODT /ps/DDR_RAS_n /ps/DDR_VRN /ps/DDR_VRP /ps/DDR_WEB /ps/FCLK_CLK0 /ps/FCLK_RESET0_N /ps/MIO /ps/M_AXI_GP0_ACLK /ps/M_AXI_GP0_ARADDR /ps/M_AXI_GP0_ARBURST /ps/M_AXI_GP0_ARCACHE /ps/M_AXI_GP0_ARID /ps/M_AXI_GP0_ARLEN /ps/M_AXI_GP0_ARLOCK /ps/M_AXI_GP0_ARPROT /ps/M_AXI_GP0_ARQOS /ps/M_AXI_GP0_ARREADY /ps/M_AXI_GP0_ARSIZE /ps/M_AXI_GP0_ARVALID /ps/M_AXI_GP0_AWADDR /ps/M_AXI_GP0_AWBURST /ps/M_AXI_GP0_AWCACHE /ps/M_AXI_GP0_AWID /ps/M_AXI_GP0_AWLEN /ps/M_AXI_GP0_AWLOCK /ps/M_AXI_GP0_AWPROT /ps/M_AXI_GP0_AWQOS /ps/M_AXI_GP0_AWREADY /ps/M_AXI_GP0_AWSIZE /ps/M_AXI_GP0_AWVALID /ps/M_AXI_GP0_BID /ps/M_AXI_GP0_BREADY /ps/M_AXI_GP0_BRESP /ps/M_AXI_GP0_BVALID /ps/M_AXI_GP0_RDATA /ps/M_AXI_GP0_RID /ps/M_AXI_GP0_RLAST /ps/M_AXI_GP0_RREADY /ps/M_AXI_GP0_RRESP /ps/M_AXI_GP0_RVALID /ps/M_AXI_GP0_WDATA /ps/M_AXI_GP0_WID /ps/M_AXI_GP0_WLAST /ps/M_AXI_GP0_WREADY /ps/M_AXI_GP0_WSTRB /ps/M_AXI_GP0_WVALID /ps/PS_CLK /ps/PS_PORB /ps/PS_SRSTB
+INTERFACES ic=/ic/M00_AXI /ic/M01_AXI /ic/S00_AXI
+PINS ic=/ic/ACLK /ic/ARESETN /ic/M00_ACLK /ic/M00_ARESETN /ic/M00_AXI_araddr /ic/M00_AXI_arburst /ic/M00_AXI_arcache /ic/M00_AXI_arlen /ic/M00_AXI_arlock /ic/M00_AXI_arprot /ic/M00_AXI_arqos /ic/M00_AXI_arready /ic/M00_AXI_arregion /ic/M00_AXI_arsize /ic/M00_AXI_arvalid /ic/M00_AXI_awaddr /ic/M00_AXI_awburst /ic/M00_AXI_awcache /ic/M00_AXI_awlen /ic/M00_AXI_awlock /ic/M00_AXI_awprot /ic/M00_AXI_awqos /ic/M00_AXI_awready /ic/M00_AXI_awregion /ic/M00_AXI_awsize /ic/M00_AXI_awvalid /ic/M00_AXI_bready /ic/M00_AXI_bresp /ic/M00_AXI_bvalid /ic/M00_AXI_rdata /ic/M00_AXI_rlast /ic/M00_AXI_rready /ic/M00_AXI_rresp /ic/M00_AXI_rvalid /ic/M00_AXI_wdata /ic/M00_AXI_wlast /ic/M00_AXI_wready /ic/M00_AXI_wstrb /ic/M00_AXI_wvalid /ic/M01_ACLK /ic/M01_ARESETN /ic/M01_AXI_araddr /ic/M01_AXI_arburst /ic/M01_AXI_arcache /ic/M01_AXI_arlen /ic/M01_AXI_arlock /ic/M01_AXI_arprot /ic/M01_AXI_arqos /ic/M01_AXI_arready /ic/M01_AXI_arregion /ic/M01_AXI_arsize /ic/M01_AXI_arvalid /ic/M01_AXI_awaddr /ic/M01_AXI_awburst /ic/M01_AXI_awcache /ic/M01_AXI_awlen /ic/M01_AXI_awlock /ic/M01_AXI_awprot /ic/M01_AXI_awqos /ic/M01_AXI_awready /ic/M01_AXI_awregion /ic/M01_AXI_awsize /ic/M01_AXI_awvalid /ic/M01_AXI_bready /ic/M01_AXI_bresp /ic/M01_AXI_bvalid /ic/M01_AXI_rdata /ic/M01_AXI_rlast /ic/M01_AXI_rready /ic/M01_AXI_rresp /ic/M01_AXI_rvalid /ic/M01_AXI_wdata /ic/M01_AXI_wlast /ic/M01_AXI_wready /ic/M01_AXI_wstrb /ic/M01_AXI_wvalid /ic/S00_ACLK /ic/S00_ARESETN /ic/S00_AXI_araddr /ic/S00_AXI_arburst /ic/S00_AXI_arcache /ic/S00_AXI_arlen /ic/S00_AXI_arlock /ic/S00_AXI_arprot /ic/S00_AXI_arqos /ic/S00_AXI_arready /ic/S00_AXI_arsize /ic/S00_AXI_arvalid /ic/S00_AXI_awaddr /ic/S00_AXI_awburst /ic/S00_AXI_awcache /ic/S00_AXI_awlen /ic/S00_AXI_awlock /ic/S00_AXI_awprot /ic/S00_AXI_awqos /ic/S00_AXI_awready /ic/S00_AXI_awsize /ic/S00_AXI_awvalid /ic/S00_AXI_bready /ic/S00_AXI_bresp /ic/S00_AXI_bvalid /ic/S00_AXI_rdata /ic/S00_AXI_rlast /ic/S00_AXI_rready /ic/S00_AXI_rresp /ic/S00_AXI_rvalid /ic/S00_AXI_wdata /ic/S00_AXI_wlast /ic/S00_AXI_wready /ic/S00_AXI_wstrb /ic/S00_AXI_wvalid
+WARNING: [BD 5-232] No interface pins matched 'get_bd_intf_pins /rst/*'
+INTERFACES rst=
+PINS rst=/rst/aux_reset_in /rst/bus_struct_reset /rst/dcm_locked /rst/ext_reset_in /rst/interconnect_aresetn /rst/mb_debug_sys_rst /rst/mb_reset /rst/peripheral_aresetn /rst/peripheral_reset /rst/slowest_sync_clk
+INTERFACES fifo=/fifo/AXI_STR_TXD /fifo/S_AXI
+PINS fifo=/fifo/axi_str_txd_tdata /fifo/axi_str_txd_tlast /fifo/axi_str_txd_tready /fifo/axi_str_txd_tvalid /fifo/interrupt /fifo/mm2s_prmry_reset_out_n /fifo/s_axi_aclk /fifo/s_axi_araddr /fifo/s_axi_aresetn /fifo/s_axi_arready /fifo/s_axi_arvalid /fifo/s_axi_awaddr /fifo/s_axi_awready /fifo/s_axi_awvalid /fifo/s_axi_bready /fifo/s_axi_bresp /fifo/s_axi_bvalid /fifo/s_axi_rdata /fifo/s_axi_rready /fifo/s_axi_rresp /fifo/s_axi_rvalid /fifo/s_axi_wdata /fifo/s_axi_wready /fifo/s_axi_wstrb /fifo/s_axi_wvalid
+INTERFACES ila=/ila/SLOT_0_AXI
+PINS ila=/ila/clk /ila/probe0 /ila/probe1 /ila/probe10 /ila/probe11 /ila/probe12 /ila/probe13 /ila/probe14 /ila/probe15 /ila/probe16 /ila/probe17 /ila/probe18 /ila/probe19 /ila/probe2 /ila/probe20 /ila/probe21 /ila/probe22 /ila/probe23 /ila/probe24 /ila/probe25 /ila/probe26 /ila/probe27 /ila/probe28 /ila/probe29 /ila/probe3 /ila/probe30 /ila/probe31 /ila/probe32 /ila/probe33 /ila/probe34 /ila/probe35 /ila/probe36 /ila/probe37 /ila/probe38 /ila/probe39 /ila/probe4 /ila/probe40 /ila/probe41 /ila/probe42 /ila/probe43 /ila/probe5 /ila/probe6 /ila/probe7 /ila/probe8 /ila/probe9
+FIFO_PROPERTY /fifo/AXI_STR_TXD
+Property                 Type    Read-only  Value
+CLASS                    string  true       bd_intf_pin
+CONFIG.CLK_DOMAIN        string  true       
+CONFIG.FREQ_HZ           string  true       100000000
+CONFIG.HAS_TKEEP         string  true       0
+CONFIG.HAS_TLAST         string  true       1
+CONFIG.HAS_TREADY        string  true       1
+CONFIG.HAS_TSTRB         string  true       0
+CONFIG.INSERT_VIP        string  false      0
+CONFIG.LAYERED_METADATA  string  true       undef
+CONFIG.PHASE             string  true       0.000
+CONFIG.TDATA_NUM_BYTES   string  true       4
+CONFIG.TDEST_WIDTH       string  true       0
+CONFIG.TID_WIDTH         string  true       0
+CONFIG.TUSER_WIDTH       string  true       0
+LOCATION                 string  false      
+MODE                     string  true       Master
+NAME                     string  false      AXI_STR_TXD
+PATH                     string  true       /fifo/AXI_STR_TXD
+TYPE                     string  true       ip
+VLNV                     string  true       xilinx.com:interface:axis_rtl:1.0
+FIFO_PROPERTY /fifo/S_AXI
+Property                      Type    Read-only  Value
+CLASS                         string  true       bd_intf_pin
+CONFIG.ADDR_WIDTH             string  true       32
+CONFIG.ARUSER_WIDTH           string  true       0
+CONFIG.AWUSER_WIDTH           string  true       0
+CONFIG.BUSER_WIDTH            string  true       0
+CONFIG.CLK_DOMAIN             string  true       
+CONFIG.DATA_WIDTH             string  true       32
+CONFIG.FREQ_HZ                string  true       100000000
+CONFIG.HAS_BRESP              string  true       1
+CONFIG.HAS_BURST              string  true       0
+CONFIG.HAS_CACHE              string  true       0
+CONFIG.HAS_LOCK               string  true       0
+CONFIG.HAS_PROT               string  true       0
+CONFIG.HAS_QOS                string  true       0
+CONFIG.HAS_REGION             string  true       0
+CONFIG.HAS_RRESP              string  true       1
+CONFIG.HAS_WSTRB              string  true       1
+CONFIG.ID_WIDTH               string  true       0
+CONFIG.INSERT_VIP             string  false      0
+CONFIG.MAX_BURST_LENGTH       string  true       1
+CONFIG.NUM_READ_OUTSTANDING   string  true       1
+CONFIG.NUM_READ_THREADS       string  true       1
+CONFIG.NUM_WRITE_OUTSTANDING  string  true       1
+CONFIG.NUM_WRITE_THREADS      string  true       1
+CONFIG.PHASE                  string  true       0.000
+CONFIG.PROTOCOL               string  true       AXI4LITE
+CONFIG.READ_WRITE_MODE        string  true       READ_WRITE
+CONFIG.RUSER_BITS_PER_BYTE    string  true       0
+CONFIG.RUSER_WIDTH            string  true       0
+CONFIG.SUPPORTS_NARROW_BURST  string  true       0
+CONFIG.WUSER_BITS_PER_BYTE    string  true       0
+CONFIG.WUSER_WIDTH            string  true       0
+LOCATION                      string  false      
+MODE                          string  true       Slave
+NAME                          string  false      S_AXI
+PATH                          string  true       /fifo/S_AXI
+TYPE                          string  true       ip
+VLNV                          string  true       xilinx.com:interface:aximm_rtl:1.0
+FIFO_PIN /fifo/axi_str_txd_tdata O 31:0
+FIFO_PIN /fifo/axi_str_txd_tlast O :
+FIFO_PIN /fifo/axi_str_txd_tready I :
+FIFO_PIN /fifo/axi_str_txd_tvalid O :
+FIFO_PIN /fifo/interrupt O :
+FIFO_PIN /fifo/mm2s_prmry_reset_out_n O :
+FIFO_PIN /fifo/s_axi_aclk I :
+FIFO_PIN /fifo/s_axi_araddr I 31:0
+FIFO_PIN /fifo/s_axi_aresetn I :
+FIFO_PIN /fifo/s_axi_arready O :
+FIFO_PIN /fifo/s_axi_arvalid I :
+FIFO_PIN /fifo/s_axi_awaddr I 31:0
+FIFO_PIN /fifo/s_axi_awready O :
+FIFO_PIN /fifo/s_axi_awvalid I :
+FIFO_PIN /fifo/s_axi_bready I :
+FIFO_PIN /fifo/s_axi_bresp O 1:0
+FIFO_PIN /fifo/s_axi_bvalid O :
+FIFO_PIN /fifo/s_axi_rdata O 31:0
+FIFO_PIN /fifo/s_axi_rready I :
+FIFO_PIN /fifo/s_axi_rresp O 1:0
+FIFO_PIN /fifo/s_axi_rvalid O :
+FIFO_PIN /fifo/s_axi_wdata I 31:0
+FIFO_PIN /fifo/s_axi_wready O :
+FIFO_PIN /fifo/s_axi_wstrb I 3:0
+FIFO_PIN /fifo/s_axi_wvalid I :
+PROBE_COMPLETED
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 21:55:50 2026...

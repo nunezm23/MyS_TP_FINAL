@@ -1,0 +1,4 @@
+Revision: d8d43ed9f3f7e367ee3de82782ed601d88305677
+89A3B94370C8ECDC31BF9615B81C7929721342D53CE1DFCC401482FA66CBAC28 https://raw.githubusercontent.com/Digilent/vivado-boards/d8d43ed9f3f7e367ee3de82782ed601d88305677/new/board_files/arty-z7-10/A.0/board.xml
+2B05110EF81BE8A7E1BFD2B36AF400B4D39A61B8A3C913AC302A8DE78460FA4F https://raw.githubusercontent.com/Digilent/vivado-boards/d8d43ed9f3f7e367ee3de82782ed601d88305677/new/board_files/arty-z7-10/A.0/part0_pins.xml
+EB9280BFB9EB07C46B81FA6656B68E4956D62EAC870BDCDC1D3CAE618E434220 https://raw.githubusercontent.com/Digilent/vivado-boards/d8d43ed9f3f7e367ee3de82782ed601d88305677/new/board_files/arty-z7-10/A.0/preset.xml

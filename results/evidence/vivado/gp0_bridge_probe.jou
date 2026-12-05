@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Wed Dec  2 21:59:13 2026
+# Process ID: 8656
+# Current directory: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{620e5ad8-63c6-4b2a-97d4-0544edecc1e2}/Temp/mys_gp0_ffbefd36
+# Command line: vivado.exe -mode batch -source gp0_bridge_probe.tcl -log gp0_bridge_probe.log -journal gp0_bridge_probe.jou
+# Log file: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{620e5ad8-63c6-4b2a-97d4-0544edecc1e2}/Temp/mys_gp0_ffbefd36/gp0_bridge_probe.log
+# Journal file: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{620e5ad8-63c6-4b2a-97d4-0544edecc1e2}/Temp/mys_gp0_ffbefd36\gp0_bridge_probe.jou
+#-----------------------------------------------------------
+source gp0_bridge_probe.tcl

@@ -1,0 +1,76 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Wed Dec  2 21:55:57 2026
+# Process ID: 3116
+# Current directory: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{ba1e6eec-c278-4c1f-884f-5db9b7e8da76}/Temp/mys-jtag-ba628512-6920-48f9-a1dc-b465387911f0
+# Command line: vivado.exe -mode batch -source discovery.tcl -log discovery.log -journal discovery.jou
+# Log file: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{ba1e6eec-c278-4c1f-884f-5db9b7e8da76}/Temp/mys-jtag-ba628512-6920-48f9-a1dc-b465387911f0/discovery.log
+# Journal file: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{ba1e6eec-c278-4c1f-884f-5db9b7e8da76}/Temp/mys-jtag-ba628512-6920-48f9-a1dc-b465387911f0\discovery.jou
+#-----------------------------------------------------------
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at 'C'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source discovery.tcl
+# foreach cmd {open_hw close_hw connect_hw_server get_hw_targets open_hw_target get_hw_devices refresh_hw_device run_hw_ila wait_on_hw_ila upload_hw_ila_data write_hw_ila_data write_debug_probes} {
+#     puts "===== $cmd ====="
+#     puts [help $cmd -syntax]
+# }
+===== open_hw =====
+The command 'open_hw' is auto loaded by Tcl. To explicitly load the command type 'load_features labtools'.
+===== close_hw =====
+The command 'close_hw' is auto loaded by Tcl. To explicitly load the command type 'load_features labtools'.
+===== connect_hw_server =====
+The command 'connect_hw_server' is auto loaded by Tcl. To explicitly load the command type 'load_features labtools'.
+===== get_hw_targets =====
+The command 'get_hw_targets' is auto loaded by Tcl. To explicitly load the command type 'load_features labtools'.
+===== open_hw_target =====
+The command 'open_hw_target' is auto loaded by Tcl. To explicitly load the command type 'load_features labtools'.
+===== get_hw_devices =====
+The command 'get_hw_devices' is auto loaded by Tcl. To explicitly load the command type 'load_features labtools'.
+===== refresh_hw_device =====
+The command 'refresh_hw_device' is auto loaded by Tcl. To explicitly load the command type 'load_features labtools'.
+===== run_hw_ila =====
+The command 'run_hw_ila' is auto loaded by Tcl. To explicitly load the command type 'load_features labtools'.
+===== wait_on_hw_ila =====
+The command 'wait_on_hw_ila' is auto loaded by Tcl. To explicitly load the command type 'load_features labtools'.
+===== upload_hw_ila_data =====
+The command 'upload_hw_ila_data' is auto loaded by Tcl. To explicitly load the command type 'load_features labtools'.
+===== write_hw_ila_data =====
+The command 'write_hw_ila_data' is auto loaded by Tcl. To explicitly load the command type 'load_features labtools'.
+===== write_debug_probes =====
+write_debug_probes
+
+Syntax: 
+write_debug_probes  [-cell <arg>] [-no_partial_ltxfile] [-force] [-quiet]
+                    [-verbose] <file>
+
+
+# open_hw
+# if {[catch {connect_hw_server -url localhost:3121} message]} {
+#     puts "JTAG_CONNECT_FAILED: $message"
+#     close_hw
+#     exit 4
+# }
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2018.3
+  **** Build date : Dec  7 2018-00:40:27
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+
+# puts "JTAG_TARGETS: [get_hw_targets -quiet]"
+JTAG_TARGETS: 
+# disconnect_hw_server
+# close_hw
+****** Webtalk v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#sandbox.{ba1e6eec-c278-4c1f-884f-5db9b7e8da76}/Temp/mys-jtag-ba628512-6920-48f9-a1dc-b465387911f0/.Xil/Vivado-3116-ZEUS/webtalk/labtool_webtalk.tcl -notrace
+couldn't read file "C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#sandbox.{ba1e6eec-c278-4c1f-884f-5db9b7e8da76}/Temp/mys-jtag-ba628512-6920-48f9-a1dc-b465387911f0/.Xil/Vivado-3116-ZEUS/webtalk/labtool_webtalk.tcl": no such file or directory
+INFO: [Common 17-206] Exiting Webtalk at Wed Dec  2 21:56:03 2026...
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 21:56:03 2026...

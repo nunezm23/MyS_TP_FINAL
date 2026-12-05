@@ -1,0 +1,239 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -wlf suite.wlf -l suite.transcript work.tb_spi_master -do "do run.do" -gFULL_SUITE=true 
+# Start time: 06:01:47 on Dec 03,2026
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_spi_master(test)
+# Loading work.spi_master(rtl)
+# do run.do
+# 2
+# ** Note: CASE_COUNTS U02_RESET_IDLE D=125 accepted_expected=0 accepted_actual=0 completed_expected=0 completed_actual=0 aborted_expected=0 aborted_actual=0 tco=1000 ps
+#    Time: 180002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_RESET_IDLE D=125
+#    Time: 180002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 17188001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=90 RX=195 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 34204001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U01_TWO_FRAMES D=125 accepted_expected=2 accepted_actual=2 completed_expected=2 completed_actual=2 aborted_expected=0 aborted_actual=0 tco=1000 ps
+#    Time: 34212002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U01_TWO_FRAMES D=125
+#    Time: 34212002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=0 RX=255 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 51220001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=255 RX=0 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 68236001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=128 RX=1 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 85252001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 102268001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=170 RX=85 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 119284001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=85 RX=170 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 136300001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=254 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 153316001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=254 RX=1 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 170332001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=2 RX=253 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 187348001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=253 RX=2 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 204364001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=4 RX=251 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 221380001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=251 RX=4 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 238396001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=8 RX=247 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 255412001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=247 RX=8 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 272428001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=16 RX=239 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 289444001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=239 RX=16 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 306460001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=32 RX=223 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 323476001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=223 RX=32 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 340492001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=64 RX=191 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 357508001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=191 RX=64 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 374524001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=128 RX=127 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 391540001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=127 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 408556001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U03_BASE_WALKING_TX_CAPTURE D=125 accepted_expected=22 accepted_actual=22 completed_expected=22 completed_actual=22 aborted_expected=0 aborted_actual=0 tco=1000 ps
+#    Time: 408564002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U03_BASE_WALKING_TX_CAPTURE D=125
+#    Time: 408564002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 425572001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 442580001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 459596001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 476604001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 493620001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 510628001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 527644001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 544652001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 561668001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 578676001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 595692001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 612700001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 629716001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 646724001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 663740001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 680748001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 697764001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 714772001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 731788001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 748796001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_CONSECUTIVE_17D_PLUS_1 D=125 accepted_expected=20 accepted_actual=20 completed_expected=20 completed_actual=20 aborted_expected=0 aborted_actual=0 tco=1000 ps
+#    Time: 748804002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_CONSECUTIVE_17D_PLUS_1 D=125
+#    Time: 748804002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=128 RX=1 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 765828001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=128 RX=1 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 782924001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=128 RX=1 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 800740001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_IDLE_GAPS D=125 accepted_expected=3 accepted_actual=3 completed_expected=3 completed_actual=3 aborted_expected=0 aborted_actual=0 tco=1000 ps
+#    Time: 800748002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_IDLE_GAPS D=125
+#    Time: 800748002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 817756001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=90 RX=195 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 851932001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_START_MODE1 D=125 accepted_expected=2 accepted_actual=2 completed_expected=2 completed_actual=2 aborted_expected=0 aborted_actual=0 tco=1000 ps
+#    Time: 851940002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_START_MODE1 D=125
+#    Time: 851940002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 868948001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=90 RX=195 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 903124001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_START_MODE2 D=125 accepted_expected=2 accepted_actual=2 completed_expected=2 completed_actual=2 aborted_expected=0 aborted_actual=0 tco=1000 ps
+#    Time: 903132002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_START_MODE2 D=125
+#    Time: 903132002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 920140001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=90 RX=195 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 954316001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_START_MODE3 D=125 accepted_expected=2 accepted_actual=2 completed_expected=2 completed_actual=2 aborted_expected=0 aborted_actual=0 tco=1000 ps
+#    Time: 954324002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_START_MODE3 D=125
+#    Time: 954324002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 971332001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=90 RX=195 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1005508001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_START_MODE4 D=125 accepted_expected=2 accepted_actual=2 completed_expected=2 completed_actual=2 aborted_expected=0 aborted_actual=0 tco=1000 ps
+#    Time: 1005516002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_START_MODE4 D=125
+#    Time: 1005516002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1022540001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_RESET_N1 D=125 accepted_expected=2 accepted_actual=2 completed_expected=1 completed_actual=1 aborted_expected=1 aborted_actual=1 tco=1000 ps
+#    Time: 1022548002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_RESET_N1 D=125
+#    Time: 1022548002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1040564001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_RESET_N125 D=125 accepted_expected=2 accepted_actual=2 completed_expected=1 completed_actual=1 aborted_expected=1 aborted_actual=1 tco=1000 ps
+#    Time: 1040572002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_RESET_N125 D=125
+#    Time: 1040572002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1059588001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_RESET_N250 D=125 accepted_expected=2 accepted_actual=2 completed_expected=1 completed_actual=1 aborted_expected=1 aborted_actual=1 tco=1000 ps
+#    Time: 1059596002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_RESET_N250 D=125
+#    Time: 1059596002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1091612001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_RESET_N1875 D=125 accepted_expected=2 accepted_actual=2 completed_expected=1 completed_actual=1 aborted_expected=1 aborted_actual=1 tco=1000 ps
+#    Time: 1091620002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_RESET_N1875 D=125
+#    Time: 1091620002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1124636001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_RESET_N2000 D=125 accepted_expected=2 accepted_actual=2 completed_expected=1 completed_actual=1 aborted_expected=1 aborted_actual=1 tco=1000 ps
+#    Time: 1124644002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_RESET_N2000 D=125
+#    Time: 1124644002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=1 RX=128 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1158660001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_RESET_N2125 D=125 accepted_expected=2 accepted_actual=2 completed_expected=1 completed_actual=1 aborted_expected=1 aborted_actual=1 tco=1000 ps
+#    Time: 1158668002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_RESET_N2125 D=125
+#    Time: 1158668002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=60 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1175684001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U02_RESET_IDLE_START D=125 accepted_expected=1 accepted_actual=1 completed_expected=1 completed_actual=1 aborted_expected=0 aborted_actual=0 tco=1000 ps
+#    Time: 1175692002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_RESET_IDLE_START D=125
+#    Time: 1175692002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=170 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1192700001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=90 RX=85 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1209716001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U03_MARGIN_0 D=125 accepted_expected=2 accepted_actual=2 completed_expected=2 completed_actual=2 aborted_expected=0 aborted_actual=0 tco=1000 ps
+#    Time: 1209724002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U03_MARGIN_0 D=125
+#    Time: 1209724002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=170 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1226732001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=90 RX=85 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1243748001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U03_MARGIN_1 D=125 accepted_expected=2 accepted_actual=2 completed_expected=2 completed_actual=2 aborted_expected=0 aborted_actual=0 tco=500000 ps
+#    Time: 1243756002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U03_MARGIN_1 D=125
+#    Time: 1243756002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=165 RX=170 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1260764001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=90 RX=85 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1277780001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U03_MARGIN_2 D=125 accepted_expected=2 accepted_actual=2 completed_expected=2 completed_actual=2 aborted_expected=0 aborted_actual=0 tco=998000 ps
+#    Time: 1277788002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U03_MARGIN_2 D=125
+#    Time: 1277788002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: FRAME_PASS D=125 TX=128 RX=1 rise1=125 fall1=250 rise8=1875 fall8=2000 done=2125
+#    Time: 1295596001 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_COUNTS U03_MISO_IDLE D=125 accepted_expected=1 accepted_actual=1 completed_expected=1 completed_actual=1 aborted_expected=0 aborted_actual=0 tco=998000 ps
+#    Time: 1296404002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U03_MISO_IDLE D=125
+#    Time: 1296404002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: COUNTS accepted=75 completed=69 aborted=6 scenarios=20
+#    Time: 1296572002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: UNIT_PASS D=125
+#    Time: 1296572002 ps  Iteration: 0  Instance: /tb_spi_master
+BATCH_COMPLETE
+# End time: 06:01:48 on Dec 03,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

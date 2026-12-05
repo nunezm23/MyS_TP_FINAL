@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Wed Dec  2 21:57:53 2026
+# Process ID: 7264
+# Current directory: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{586257c9-a769-4d6e-b60b-42bf07df41b7}/Temp/mys_board_2848e113
+# Command line: vivado.exe -mode batch -source preset_probe.tcl -log preset_probe.log -journal preset_probe.jou
+# Log file: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{586257c9-a769-4d6e-b60b-42bf07df41b7}/Temp/mys_board_2848e113/preset_probe.log
+# Journal file: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{586257c9-a769-4d6e-b60b-42bf07df41b7}/Temp/mys_board_2848e113\preset_probe.jou
+#-----------------------------------------------------------
+source preset_probe.tcl

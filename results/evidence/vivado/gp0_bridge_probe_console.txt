@@ -1,0 +1,113 @@
+
+****** Vivado v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at 'C'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source gp0_bridge_probe.tcl
+# if {[catch {
+#     set part xc7z010clg400-1
+#     report_property [get_parts $part]
+#     create_project -in_memory -part $part
+#     create_bd_design gp0_probe
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 ps
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 ic
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 reset
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:axi_fifo_mm_s:4.2 fifo
+#     set_property -dict {CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ 100 CONFIG.PCW_FPGA_FCLK0_ENABLE 1 CONFIG.PCW_USE_M_AXI_GP0 1 CONFIG.PCW_M_AXI_GP0_FREQMHZ 100} [get_bd_cells ps]
+#     set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_MI 1} [get_bd_cells ic]
+#     set_property -dict {CONFIG.C_USE_RX_DATA 0 CONFIG.C_USE_TX_CTRL 0 CONFIG.C_USE_TX_DATA 1 CONFIG.C_DATA_INTERFACE_TYPE 0 CONFIG.C_USE_TX_CUT_THROUGH 0 CONFIG.C_TX_FIFO_DEPTH 512 CONFIG.C_HAS_AXIS_TKEEP false CONFIG.C_HAS_AXIS_TSTRB false} [get_bd_cells fifo]
+#     connect_bd_net [get_bd_pins ps/FCLK_CLK0] [get_bd_pins ps/M_AXI_GP0_ACLK] [get_bd_pins reset/slowest_sync_clk] [get_bd_pins ic/ACLK] [get_bd_pins ic/S00_ACLK] [get_bd_pins ic/M00_ACLK] [get_bd_pins fifo/s_axi_aclk]
+#     connect_bd_net [get_bd_pins ps/FCLK_RESET0_N] [get_bd_pins reset/ext_reset_in]
+#     connect_bd_net [get_bd_pins reset/interconnect_aresetn] [get_bd_pins ic/ARESETN]
+#     connect_bd_net [get_bd_pins reset/peripheral_aresetn] [get_bd_pins ic/S00_ARESETN] [get_bd_pins ic/M00_ARESETN] [get_bd_pins fifo/s_axi_aresetn]
+#     connect_bd_intf_net [get_bd_intf_pins ps/M_AXI_GP0] [get_bd_intf_pins ic/S00_AXI]
+#     connect_bd_intf_net [get_bd_intf_pins ic/M00_AXI] [get_bd_intf_pins fifo/S_AXI]
+#     make_bd_intf_pins_external [get_bd_intf_pins ps/DDR]
+#     make_bd_intf_pins_external [get_bd_intf_pins ps/FIXED_IO]
+#     make_bd_intf_pins_external [get_bd_intf_pins fifo/AXI_STR_TXD]
+#     assign_bd_address
+#     validate_bd_design
+#     puts "GP0_FREQMHZ=[get_property CONFIG.PCW_M_AXI_GP0_FREQMHZ [get_bd_cells ps]]"
+#     puts "RESET_EXT_HIGH=[get_property CONFIG.C_EXT_RESET_HIGH [get_bd_cells reset]]"
+#     puts "S_AXI=[get_bd_intf_pins -quiet fifo/S_AXI]"
+#     puts "AXIS_METADATA"
+#     report_property [get_bd_intf_pins fifo/AXI_STR_TXD]
+#     puts "ASSIGNED_ADDR=[get_bd_addr_segs -of_objects [get_bd_addr_spaces ps/Data]]"
+#     puts "GP0_BRIDGE_PROBE_COMPLETED"
+# } error]} { puts stderr $error; puts stderr $::errorInfo; exit 2 }
+Property                   Type     Read-only  Value
+ARCHITECTURE               string   true       zynq
+ARCHITECTURE_FULL_NAME     string   true       Zynq-7000
+AVAILABLE_CONFIG_MODES     string*  true       
+AVAILABLE_IOBS             int      true       100
+BLOCK_RAMS                 int      true       60
+CLASS                      string   true       part
+COLS                       int      true       22
+COMPATIBLE_PARTS           string*  true       xc7z020clg400
+C_FAMILY                   string   true       zynq
+DEVICE                     string   true       xc7z010
+DSP                        int      true       80
+FAMILY                     string   true       zynq
+FLIPFLOPS                  int      true       35200
+GB_TRANSCEIVERS            int      true       0
+IO_PIN_COUNT               int      true       400
+IO_STANDARDS               string   true       LVTTL LVCMOS33 LVCMOS25 LVCMOS18 LVCMOS15 LVCMOS12 HSUL_12 HSTL_I HSTL_II HSTL_I_18 HSTL_II_18 SSTL18_I SSTL18_II SSTL15 SSTL15_R SSTL135 SSTL135_R DIFF_HSTL_I DIFF_HSTL_II DIFF_HSTL_I_18 DIFF_HSTL_II_18 DIFF_SSTL18_I DIFF_SSTL18_II DIFF_SSTL15 DIFF_SSTL15_R DIFF_SSTL135 DIFF_SSTL135_R DIFF_HSUL_12 PCI33_3 MOBILE_DDR DIFF_MOBILE_DDR BLVDS_25 LVDS_25 RSDS_25 TMDS_33 MINI_LVDS_25 PPDS_25
+LUT_ELEMENTS               int      true       17600
+MAX_OPERATING_TEMPERATURE  int      true       0
+MAX_OPERATING_VOLTAGE      double   true       1.050
+MCBS                       int      true       0
+MIN_OPERATING_TEMPERATURE  int      true       0
+MIN_OPERATING_VOLTAGE      double   true       0.950
+MMCM                       int      true       2
+NAME                       string   true       xc7z010clg400-1
+PACKAGE                    string   true       clg400
+PACKAGE_PINOUT_VERSION     string   true       FINAL 2012-10-23
+PACKAGE_PIN_DELAY_VERSION  string   true       VERS. 2.0 2012-10-23
+PCI_BUSES                  int      true       0
+REF_OPERATING_TEMPERATURE  int      true       0
+REF_OPERATING_VOLTAGE      double   true       0.950
+ROWS                       int      true       100
+SLICES                     int      true       4400
+SLRS                       int      true       1
+SPEED                      string   true       -1
+SPEED_LABEL                string   true       PRODUCTION
+SPEED_LEVEL_ID             string   true       1.11
+SPEED_LEVEL_ID_DATE        string   true       2014-09-11
+SSN_REPORT                 bool     true       1
+TEMAC_NETWORK_CONTROLLERS  int      true       0
+TEMPERATURE_GRADE_LETTER   string   true       
+Wrote  : <C:\Users\mnnun\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{620e5ad8-63c6-4b2a-97d4-0544edecc1e2}\Temp\mys_gp0_ffbefd36\.srcs\sources_1\bd\gp0_probe\gp0_probe.bd> 
+CRITICAL WARNING: [BD 41-737] Cannot set the parameter PCW_M_AXI_GP0_FREQMHZ on /ps. It is read-only.
+</fifo/S_AXI/Mem0> is being mapped into </ps/Data> at <0x43C00000 [ 64K ]>
+CRITICAL WARNING: [BD 41-968] AXI interface port /AXI_STR_TXD_0 is not associated to any clock port. It may not work correctly. Please update ASSOCIATED_BUSIF parameter of a clock port to include this interface port.
+GP0_FREQMHZ=100
+RESET_EXT_HIGH=0
+S_AXI=/fifo/S_AXI
+AXIS_METADATA
+Property                 Type    Read-only  Value
+CLASS                    string  true       bd_intf_pin
+CONFIG.CLK_DOMAIN        string  true       gp0_probe_ps_0_FCLK_CLK0
+CONFIG.FREQ_HZ           string  true       100000000
+CONFIG.HAS_TKEEP         string  true       0
+CONFIG.HAS_TLAST         string  true       1
+CONFIG.HAS_TREADY        string  true       1
+CONFIG.HAS_TSTRB         string  true       0
+CONFIG.INSERT_VIP        string  false      0
+CONFIG.LAYERED_METADATA  string  true       undef
+CONFIG.PHASE             string  true       0.000
+CONFIG.TDATA_NUM_BYTES   string  true       4
+CONFIG.TDEST_WIDTH       string  true       0
+CONFIG.TID_WIDTH         string  true       0
+CONFIG.TUSER_WIDTH       string  true       0
+LOCATION                 string  false      
+MODE                     string  true       Master
+NAME                     string  false      AXI_STR_TXD
+PATH                     string  true       /fifo/AXI_STR_TXD
+TYPE                     string  true       ip
+VLNV                     string  true       xilinx.com:interface:axis_rtl:1.0
+ASSIGNED_ADDR=/ps/Data/SEG_fifo_Mem0
+GP0_BRIDGE_PROBE_COMPLETED
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 21:59:21 2026...

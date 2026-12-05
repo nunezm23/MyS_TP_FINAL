@@ -1,0 +1,23 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -wlf negative.wlf -l negative.transcript work.tb_spi_master -do "do run.do" -gWRONG_EXPECTED=true 
+# Start time: 06:01:49 on Dec 03,2026
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_spi_master(test)
+# Loading work.spi_master(rtl)
+# do run.do
+# 2
+# ** Note: CASE_COUNTS U02_RESET_IDLE D=125 accepted_expected=0 accepted_actual=0 completed_expected=0 completed_actual=0 aborted_expected=0 aborted_actual=0 tco=1000 ps
+#    Time: 180002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Note: CASE_PASS U02_RESET_IDLE D=125
+#    Time: 180002 ps  Iteration: 0  Instance: /tb_spi_master
+# ** Failure: RX_EXPECTED_MISMATCH
+#    Time: 17188001 ps  Iteration: 0  Process: /tb_spi_master/monitor File: C:/Users/mnnun/OneDrive/Desktop/CLP_TP_FINAL/tb/tb_spi_master.vhd
+# Break in Process monitor at C:/Users/mnnun/OneDrive/Desktop/CLP_TP_FINAL/tb/tb_spi_master.vhd line 159
+# End time: 06:01:49 on Dec 03,2026, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0

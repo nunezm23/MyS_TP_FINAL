@@ -1,0 +1,821 @@
+xsct 2018.3
+SW Build 0 on 
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+===== setws =====
+NAME
+    setws - Set SDK workspace.
+
+SYNOPSIS
+    setws [OPTIONS] [path]
+        Set SDK workspace to <path>, for creating projects.
+        If <path> does not exist, then the directory is created.
+        If <path> is not specified, then current directory is used.
+
+OPTIONS
+    -switch <path>
+        Close existing workspace and switch to new workspace.
+
+EXAMPLE
+    setws /tmp/wrk/wksp1
+       Set the current workspace to /tmp/wrk/wksp1.
+
+    setws -switch /tmp/wrk/wksp2
+       Close the current workspace and switch to new workspace /tmp/wrk/wksp2.
+
+RETURNS
+    Nothing if the workspace is set successfully.
+    Error string, if the path specified is a file.
+
+
+===== createhw =====
+NAME
+    createhw - Create a hardware project.
+
+SYNOPSIS
+    createhw [OPTIONS]
+        Create a hardware project using a hardware specification file.
+
+OPTIONS
+    -name <project-name>
+        Project name that should be created.
+
+    -hwspec <HW specfiction file>
+        Hardware specification file for creating a hardware project.
+
+EXAMPLE
+    createhw -name hw1 -hwspec system.hdf
+        Create a hardware project with name hw1 from the hardware specification
+        file system.hdf.
+
+RETURNS
+    Nothing, if the hardware project is created successfully.
+    Error string, if invalid options are used or if the project cannot be created.
+
+
+===== createbsp =====
+NAME
+    createbsp - Create a bsp project.
+
+SYNOPSIS
+    createbsp [OPTIONS]
+        Create a bsp project for the specified hardware and processor.
+
+OPTIONS
+    -name <project-name>
+        Project name that should be created
+
+    -proc <processor-name>
+        Processor instance that should be used for creating bsp project.
+
+    -hwproject <hw project name>
+        Hardware project for which the application or bsp project should be
+        created.
+
+    -os <OS name>
+        OS type for the application project.
+        Default type is standalone
+
+    -mss <MSS File path>
+        MSS File path for creating BSP.
+        This option can be used for creating a BSP from user mss file.
+        When mss file is specified, then processor and os options will be
+        ignored and processor/os details are extracted from mss file.
+
+    -arch <arch-type>
+        Processor architecture, <arch-type> can be 32 or 64 bits.
+        This option is used to build the project with 32/64 bit toolchain.
+        This is valid only for A53 processors, defaults to 32-bit for other
+        processors.
+
+EXAMPLE
+    createbsp -name bsp1 -hwproject hw1 -proc ps7_cortexa9_0
+        Create a BSP project with name bsp1 from the hardware project hw1 for
+        processor 'ps7_cortexa9_0'
+
+    createbsp -name bsp1 -hwproject hw1 -proc ps7_cortexa9_0 -os standalone
+        Create a BSP project with name bsp1 from the hardware project hw1 for
+        processor 'ps7_cortexa9_0' and standalone OS.
+
+    createbsp -name bsp1 -hwproject hw1 -mss system.mss
+        Create a BSP project with name bsp1 with all the details from
+        system.mss
+
+    createbsp -name bsp1 -hwproject hw1 -proc psu_cortexa53_0 -arch 32
+        Create a BSP project with name bsp1 for psu_cortexa53_0 using a 32 bit
+        tool chain.
+
+RETURNS
+    Nothing, if the BSP project is created successfully.
+    Error string, if invalid options are used or if the project cannot be
+    created.
+
+
+===== createapp =====
+NAME
+    createapp - Create an application project.
+
+SYNOPSIS
+    createapp [OPTIONS]
+        Create an application project from a list of template applications.
+
+OPTIONS
+    -name <project-name>
+        Project name that should be created.
+
+    -app <template-application-name>
+        Name of the template application.
+        Default is "Hello World".
+        Use 'repo -apps' command to get the list of all application templates.
+
+    -proc <processor-name>
+        Processor instance that should be used for creating application project.
+
+    -hwproject <hw project name>
+        Hardware project for which the application or bsp project should be
+        created.
+
+    -bsp <BSP project name>
+        BSP project for which the application project should be created.
+        If this option is not specified, a default bsp is created
+
+    -os <OS name>
+        OS type for the application project.
+        Default type is standalone
+
+    -lang <programming-language>
+        <programming-language>, can be 'c' or 'c++'.
+
+    -arch <arch-type>
+        Processor architecture, <arch-type> can be 32 or 64 bits.
+        This option is used to build the project with 32/64 bit toolchain.
+        This is valid only for A53 processors, defaults to 32-bit for other
+        processors.
+
+EXAMPLE
+    createapp -name hello1 -bsp bsp1 -hwproject hw1 -proc ps7_cortexa9_0
+       Create a default application "Hello World" project with name 'hello1'
+       for processor 'ps7_cortexa9_0'.
+
+    createapp -name fsbl1 -app {Zynq FSBL} -hwproject hw1 -proc ps7_cortexa9_0
+       Create a Zynq FSBL project with name 'fsbl1' and also creates a BSP
+       'fsbl1_bsp' for processor 'ps7_cortexa9_0' and default OS 'standalone'.
+
+    createapp -name e1 -app {Empty Application} -hwproject hw2
+              -proc microblaze_0 -lang c++
+       Create an empty C++ application project with name 'e1'.
+
+    createapp -name hello2 -app {Hello World} -hwproject hw1
+              -proc psu_cortexa53_0 -arch 32
+       Create a Hello World application project with name 'hello2' for
+       processor 'psu_cortexa53_0' with 32-bit tool chain.
+
+RETURNS
+    Nothing, if the Application project is created successfully.
+    Error string, if invalid options are used or if the project cannot be
+    created.
+
+
+===== importsources =====
+NAME
+    importsources - Import sources to an application project.
+
+SYNOPSIS
+    importsources [OPTIONS]
+        Import sources from a path to application project in workspace.
+
+OPTIONS
+    -name <project-name>
+        Application Project to which the sources should be imported.
+
+    -path <source-path>
+        Path from which the source files should be imported.
+        All the files/directories from the <source-path> are imported to
+        application project. All existing source files will be overwritten
+        in the application, and new ones will be copied. Linker script will
+        not be copied to the application directory.
+
+    -linker-script
+        Copies the linker script as well.
+
+EXAMPLE
+    importsources -name hello1 -path /tmp/wrk/wksp2/hello2
+        Import the 'hello2' project sources to 'hello1' application project
+        without the linker script.
+
+    importsources -name hello1 -path /tmp/wrk/wksp2/hello2 -linker-script
+        Import the 'hello2' project sources to 'hello1' application project
+        along with the linker script.
+
+RETURNS
+    Nothing, if the project sources are imported successfully.
+    Error string, if invalid options are used or if the project sources cannot
+    be imported.
+
+
+===== projects =====
+NAME
+    projects - Build/Clean projects.
+
+SYNOPSIS
+    projects [OPTIONS]
+        Build/Clean a bsp/application project or all projects in workspace.
+
+OPTIONS
+    -build | -clean
+	Build / Clean projects.
+
+    -type <project-type>
+        <project-type> can be "all", "bsp" or "app"
+        Default type is all.
+
+    -name <project-name>
+        Name of the project that should be built.
+
+EXAMPLE
+    projects -build -type bsp -name hello_bsp
+       Build the BSP project 'hello_bsp'.
+
+    projects -build
+       Build all the projects in the current workspace.
+
+    projects -clean -type app
+       Clean all the application projects in the current workspace.
+
+    projects -clean
+       Clean all the projects in the current workspace.
+
+RETURNS
+    Nothing, if the project is built successfully.
+    Error string, if invalid options are used or if the project cannot be built.
+
+
+===== configbsp =====
+NAME
+    configbsp - Configure settings for BSP projects.
+
+SYNOPSIS
+    configbsp [OPTIONS] [<param-name> [<value>]]
+        If <param-name> and <value> are not specified, returns the details of
+        all configurable parameters of processor, os, or all libraries in BSP.
+        If <param-name> is specified and <value> value is not specified, return
+        the value of the parameter.
+        If <param-name>  and <value> are specified, set the value of parameter.
+
+OPTIONS
+    -bsp <bsp-proj | mss file>
+        BSP project or mss file.
+
+    -proc
+        Return the configurable parameters of processor in BSP.
+
+    -os
+        Return the configurable parameters of OS in BSP.
+
+    -lib <lib-name>
+        Return the configurable parameters of library <lib-name>
+        in BSP.
+
+    -append
+        Append the value to the parameter in BSP.
+
+EXAMPLE
+    configbsp -bsp system.mss -os
+        Return the list of configurable parameters of the OS in the BSP.
+
+    configbsp -bsp system.mss -proc
+        Return the list of configurable parameters of processor in the BSP.
+
+    configbsp -bsp bsp1 -lib xilisf
+        Return the list of configurable parameters of library "xilisf" in the
+        BSP.
+
+    configbsp -bsp system.mss extra_compiler_flags
+        Return the value of parameter 'extra_compiler_flags' in the BSP.
+
+    configbsp -bsp system.mss extra_compiler_flags "-pg"
+        Set "-pg" as the value of parameter 'extra_compiler_flags' in the BSP.
+
+    configbsp -bsp system.mss -append extra_compiler_flags "-pg"
+        Append "-pg" to the value of parameter 'extra_compiler_flags' in the BSP
+
+RETURNS
+    Depends on the arguments specified.
+
+    <none>
+        List of parameters and description of each parameter of processor,
+        os, or libs depending on the option specified.
+
+    <parameter>
+        Parameter value or error, if unsupported parameter is specified.
+
+    <parameter> <value>
+        Nothing if the value is set, or error, if unsupported parameter is
+        specified.
+
+
+===== regenbsp =====
+NAME
+    regenbsp - Regenerate BSP sources.
+
+SYNOPSIS
+    regenbsp [OPTIONS]
+        Regenerate the sources with the modifications made to BSP.
+
+OPTIONS
+    -bsp <bsp-proj | mss-file>
+        BSP project or mss file.
+
+EXAMPLE
+    regenbsp -bsp hello_bsp
+        Regenerate the BSP sources with the changes done in the BSP settings.
+
+RETURNS
+    If successful, this command returns nothing, otherwise it returns an error.
+
+
+===== connect =====
+NAME
+    connect - Connect to hw_server/TCF agent.
+
+SYNOPSIS
+    connect [options]
+        Allows users to connect to a server, list connections or switch
+        between connections.
+
+OPTIONS
+    -host <host name/ip>
+        Name/IP address of the host machine
+
+    -port <port num>
+        TCP port number
+
+    -url <url>
+        URL description of hw_server/TCF agent
+
+    -list
+        List open connections
+
+    -set <channel-id>
+        Set active connection
+
+    -new
+        Create a new connection, even one exist to the same url
+
+    -xvc-url <url>
+        Open Xilinx Virtual Cable connection
+
+    -symbols
+        Launch symbol server to enable source level debugging
+        for remote connections
+
+EXAMPLE
+    connect -host localhost -port 3121
+        Connect to hw_server/TCF agent on host localhost and port 3121.
+
+    connect -url tcp:localhost:3121
+	Identical to previous example.
+
+RETURNS
+    The return value depends on the options used.
+
+    -port, -host, -url, -new
+        <channel-id> of the new connection or error if the connection fails
+
+    -list
+        list of open channels or nothing when there are no open channels
+
+    -set
+        nothing
+
+
+===== targets =====
+NAME
+    targets - List targets or switch between targets.
+
+SYNOPSIS
+    targets [options]
+        List available targets.
+
+    targets <target id>
+        Select <target id> as active target.
+
+OPTIONS
+    -set
+        Set current target to entry single entry in list.  This is
+        useful in comibination with -filter option.  An error will be
+        generate if list is empty or contains more than one entry.
+    -regexp
+        Use regexp for filter matching
+    -nocase
+        Use case insensitive filter matching
+    -filter <filter-expression>
+        Specify filter expression to control which targets are
+        included in list based on its properties.  Filter expressions
+        are similar to Tcl expr syntax.  Target properties are
+        references by name, while Tcl variables are accessed using the
+        $ syntax, string must be quoted.  Operators ==, !=, <=, >=, <,
+        >, && and || are supported as well as ().  There operators
+        behave like Tcl expr operators.  String matching operator =~
+        and !~ match lhs string with rhs pattern using either regexp
+        or string match.
+    -target-properties
+        Returns a Tcl list of dict's containing target properties.
+    -index <index>
+        Include targets based on jtag scan chain position.  This is
+        identical to specifying -filter {jtag_device_index==<index>}.
+    -timeout <sec>
+        Poll until the targets specified by filter option are found
+        on the scan chain, or until timeout. This option is valid only
+        with filter option.
+        The timeout value is in seconds. Default timeout is 3 seconds
+
+
+EXAMPLE
+    targets
+        List all targets.
+
+    targets -filter {name =~ "ARM*#1"}
+        List targets with name starting with "ARM" and ending with "#1".
+
+    targets 2
+        Set target with id 2 as the current target.
+
+    targets -set -filter {name =~ "ARM*#1"}
+        Set current target to target with name starting with "ARM" and
+        ending with "#1".
+
+    targets -set -filter {name =~ "MicroBlaze*"} -index 0
+        Set current target to target with name starting with "MicroBlaze"
+        and which is on 1st Jtag Device.
+
+RETURNS
+    The return value depends on the options used.
+
+    <none>
+        Targets list when no options are used.
+
+    -filter
+        Filtered targets list.
+
+    -target-properties
+        Tcl list consisting of target properties.
+
+    An error is returned when target selection fails.
+
+
+===== fpga =====
+NAME
+    fpga - Configure FPGA.
+
+SYNOPSIS
+    fpga <bitstream-file>
+        Configure FPGA with given bitstream.
+
+    fpga [options]
+        Configure FPGA with bitstream specified options, or
+        read FPGA state.
+
+OPTIONS
+    -file <bitstream-file>
+        Specify file containing bitstream.
+
+    -partial
+        Configure FPGA without first clearing current configuration.
+        This options should be used while configuring partial bitstreams
+        created before 2014.3 or any partial bitstreams in binary format.
+
+    -no-revision-check
+        Disable bitstream vs silicon revision revision compatibility check.
+
+    -skip-compatibility-check
+        Disable bitstream vs FPGA device compatibility check.
+
+    -state
+        Return whether the FPGA is configured.
+
+    -config-status
+        Return configuration status.
+
+    -ir-status
+        Return IR capture status.
+
+    -boot-status
+        Return boot history status.
+
+    -timer-status
+        Return watchdog timer status.
+
+    -cor0-status
+        Return configuration option 0 status.
+
+    -cor1-status
+        Return configuration option 1 status.
+
+    -wbstar-status
+        Return warm boot start address status.
+
+NOTE
+    If no target is selected or if the current target is not a
+    supported FPGA device, and only one supported FPGA device is found
+    in the targets list, then this device will be configured.
+
+RETURNS
+    Depends on options used.
+
+    -file, -partial
+        Nothing, if fpga is configured, or an error if the configuration failed.
+
+    One of the other options
+        Configutation value.
+
+
+===== loadhw =====
+NAME
+    loadhw - Load a Vivado HW design.
+
+SYNOPSIS
+    loadhw [options]
+        Load a Vivado HW design, and set the memory map for the current target.
+        If the current target is a parent for a group of processors, memory map
+        is set for all its child processors. If current target is a processor,
+        memory map is set for all the child processors of it's parent.
+        This command returns the HW design object.
+
+OPTIONS
+    -hw
+        HW design file.
+
+    -list
+        Return a list of open designs for the targets.
+
+    -mem-ranges [list {start1 end1} {start2 end2}]
+        List of memory ranges from which the memory map should be set. Memory
+        map is not set for the addresses outside these ranges. If this option
+        is not specified, then memory map is set for all the addresses in the
+        hardware design.
+
+EXAMPLE
+    targets -filter {name =~ "APU"}; loadhw design.hdf
+        Load the HW design named design.hdf and set memory map for all the
+        child processors of APU target.
+
+    targets -filter {name =~ "xc7z045"}; loadhw design.hdf
+        Load the HW design named design.hdf and set memory map for all the
+        child processors for which xc7z045 is the parent.
+
+RETURNS
+    Design object, if the HW design is loaded and memory map is set successfully.
+    Error string, if the HW design cannot be opened.
+
+
+===== dow =====
+NAME
+    dow - Download ELF and binary file to target.
+
+SYNOPSIS
+    dow [options] <file>
+        Download ELF file <file> to active target.
+
+    dow -data <file> <addr>
+        Download binary file <file> to active target address
+        specified by <addr>.
+
+OPTIONS
+    -clear
+        Clear uninitialized data (bss).
+
+    -keepsym
+        Keep previously downloaded elfs in the list of symbol files. Default
+        behavior is to clear the old symbol files while downloading an elf.
+
+    -force
+        Overwrite access protection. By default accesses to reserved and invalid
+        address ranges are blocked.
+
+    -bypass-cache-sync
+        Do not flush/invalidate CPU caches during elf download. Without this
+        option, debugger flushes/invalidates caches to make sure caches are in
+        sync.
+
+    -relocate-section-map <addr>
+        Relocate the address map of the program sections to <addr>. This option
+        should be used when the code is self-relocating, so that the debugger
+        can find debug symbol info for the code. <addr> is the relative address,
+        to which all the program sections are relocated.
+
+    -vaddr
+        Use vaddr from the elf program headers while downloading the elf. This
+        option is valid only for elf files.
+
+RETURNS
+    Nothing.
+
+
+===== con =====
+NAME
+    con - Resume active target.
+
+SYNOPSIS
+    con [options]
+        Resume execution of active target.
+
+OPTIONS
+    -addr <address>
+        Resume execution from address specified by <address>
+
+    -block
+        Block until the target stops or a timeout is reached
+
+    -timeout <sec>
+        Timeout value in seconds
+
+EXAMPLE
+    con -addr 0x100000
+        Resume execution of the active target from address 0x100000.
+
+    con -block
+        Resume execution of the active target and wait until the target stops.
+
+    con -block -timeout 5
+        Resume execution of the active target and wait until the target stops
+        or until the 5 sec timeout is reached.
+
+RETURNS
+    Nothing, if the target is resumed.
+    Error string, if the target is already running or cannot be resumed or does
+    not halt within timeout, after being resumed.
+
+    An information message is printed on the console when the target is resumed.
+
+
+===== stop =====
+NAME
+    stop - Stop active target.
+
+SYNOPSIS
+    stop
+        Suspend execution of active target.
+
+RETURNS
+    Nothing, if the target is suspended.
+    Error string, if the target is already stopped or cannot be stopped.
+
+    An information message is printed on the console when the target is suspended.
+
+
+===== bpadd =====
+NAME
+    bpadd - Set a Breakpoint/Watchpoint.
+
+SYNOPSIS
+    bpadd <options>
+        Set a software or hardware breakpoint at address, function or
+        <file>:<line>, or set a read/write watchpoint, or set a cross-trigger
+        breakpoint.
+
+OPTIONS
+    -addr <breakpoint-address>
+        Specify the address at which the Breakpoint should be set.
+
+    -file <file-name>
+        Specify the <file-name> in which the Breakpoint should be set.
+
+    -line <line-number>
+        Specify the <line-number> within the file, where Breakpoint should be
+        set.
+
+    -type <breakpoint-type>
+        Specify the Breakpoint type
+        <breakpoint-type> can be one of the values below:
+        auto = Auto - Breakpoint type is chosen by hw_server/TCF agent.
+               This is the default type
+        hw   = Hardware Breakpoint
+        sw   = Software Breakpoint
+
+    -mode <breakpoint-mode>
+        Specify the access mode that will trigger the breakpoint.
+        <breakpoint-mode> can be a bitwise OR of the values below:
+        0x1  = Triggered by a read from the breakpoint location
+        0x2  = Triggered by a write to the breakpoint location
+        0x4  = Triggered by an instruction execution at the breakpoint location
+               This is the default for Line and Address breakpoints
+        0x8  = Triggered by a data change (not an explicit write) at the
+               breakpoint location
+
+    -enable <mode>
+        Specify initial enablement state of breakpoint.  When <mode>
+        is 0 the breakpoint is disabled, otherwise the breakpoint is
+        enabled.  The default is enabled.
+
+    -ct-input <list> -ct-output <list>
+        Specify input and output cross triggers.  <list> is a list of
+        numbers identifying the cross trigger pin.  For Zynq 0-7 is
+        CTI for core 0, 8-15 is CTI for core 1, 16-23 is CTI ETB and
+        TPIU, and 24-31 is CTI for FTM.
+
+    -skip-on-step <value>
+        Specify the trigger behaviour on stepping. This option is only
+        applicable for cross trigger breakpoints and when DBGACK is
+        used as breakpoint input.
+        0 = trigger every time core is stopped (default).
+        1 = supress trigger on stepping over a code breakpoint.
+        2 = supress trigger on any kind of stepping.
+
+    -properties <dict>
+        Specify advanced breakpoint properties.
+
+    -meta-data <dict>
+        Specify meta-data of advanced breakpoint properties.
+
+    -target-id <id>
+        Specify a target id for which the breakpoint should be set. A breakpoint
+        can be set for all the targets by specifying the <id> as "all".
+        If this option is not used, then the breakpoint is set for the active
+        target selected through targets command. If there is no active target,
+        then the breakpoint is set for all targets.
+
+NOTE
+    Breakpoints can be set in XSDB before connecting to hw_server/TCF agent.
+    If there is an active target when a Breakpoint is set, the Breakpoint
+    will be enabled only for that active target. If there is no active target,
+    the Breakpoint will be enabled for all the targets. target-id option can be
+    used to set a breakpoint for a specific target, or all targets.
+    An address breakpoint or a file:line breakpoint can also be set without the
+    options -addr, -file or -line. For address breakpoints, specify the address
+    as an argument, after all other options. For file:line breakpoints, specify
+    the file name and line number in the format <file>:<line>, as an argument,
+    after all other options.
+
+EXAMPLE
+    bpadd -addr 0x100000
+        Set a Breakpoint at address 0x100000.
+        Breakpoint type is chosen by hw_server/TCF agent.
+
+    bpadd -addr &main
+        Set a function Breakpoint at main.
+        Breakpoint type is chosen by hw_server/TCF agent.
+
+    bpadd -file test.c -line 23 -type hw
+        Set a Hardware Breakpoint at test.c:23.
+
+    bpadd -target-id all 0x100
+        Set a breakpoint for all targets, at address 0x100.
+
+    bpadd -target-id 2 test.c:23
+        Set a breakpoint for target 2, at line 23 in test.c.
+
+    bpadd -addr &fooVar -type hw -mode 0x3
+        Set a Read_Write Watchpoint on variable fooVar.
+
+    bpadd -ct-input 0 -ct-output 8
+        Set a cross trigger to stop Zynq core 1 when core 0 stops.
+
+RETURNS
+    Breakpoint id or an error if invalid target id is specified.
+
+
+===== rst =====
+NAME
+    rst - Target Reset.
+
+SYNOPSIS
+    rst [options]
+        Reset the active target.
+
+OPTIONS
+    -processor
+        Reset the active processor target.
+
+    -cores
+        Reset the active processor group. This reset type is supported
+        only on Zynq. A processor group is defined as a set of processors
+        and on-chip peripherals like OCM.
+
+    -system
+        Reset the active System.
+
+    -srst
+        Generate system reset for active target.  With JTAG this is
+        done by generating a pulse on the SRST pin on the JTAG cable
+        assocated with the active target.
+
+    -por
+        Generate power on reset for active target.  With JTAG this is
+        done by generating a pulse on the POR pin on the JTAG cable
+        assocated with the active target.
+
+    -ps
+        Generate PS only reset on Zynq MP. This is supported only through
+        MicroBlaze PMU target.
+
+RETURNS
+    Nothing, if reset if successful.
+    Error string, if reset is unsupported.
+
+
+INFO: [Hsi 55-1698] elapsed time for repository loading 3 seconds
+hsi::open_hw_design: Time (s): cpu = 00:00:02 ; elapsed = 00:00:07 . Memory (MB): peak = 156.215 ; gain = 132.992
+SMOKE_CPUS=ps7_cortexa9_0 ps7_cortexa9_1
+ERROR: [Hsi 55-1433] Error boost::filesystem::copy_file: The system cannot find the path specified: "C:/Xilinx/SDK/2018.3/data\embeddedsw\lib\bsp\standalone_v6_8/src\arm\cortexa53\32bit\gcc\translation_table.S", "C:\Users\mnnun\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{d2627f28-83d4-4c7c-93eb-8acad3687392}\Temp\mys-sdk-api-6a3659f3-e3cf-4d02-bdcb-679821a6f0ad\bsp\ps7_cortexa9_0/libsrc/standalone_v6_8/src\arm\cortexa53\32bit\gcc\translation_table.S"
+ERROR: [Common 17-39] 'hsi::generate_bsp' failed due to earlier errors.
+

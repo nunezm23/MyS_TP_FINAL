@@ -1,0 +1,21 @@
+PROBE=C:\Users\mnnun\AppData\Local\Temp\mys-ms-60d5bded
+vsim_version: vsim -version
+vsim_version: EXIT=0; EXPECTED=0
+vcom_version: vcom -version
+vcom_version: EXIT=0; EXPECTED=0
+vmap_local: vmap -c
+vmap_local: EXIT=0; EXPECTED=0
+vlib_work: vlib work
+vlib_work: EXIT=0; EXPECTED=0
+vmap_work: vmap work work
+vmap_work: EXIT=0; EXPECTED=0
+compile_93: vcom -93 -work work C:\Users\mnnun\OneDrive\Desktop\CLP_TP_FINAL\rtl\spi_master.vhd C:\Users\mnnun\OneDrive\Desktop\CLP_TP_FINAL\tb\tb_spi_master.vhd
+compile_93: EXIT=0; EXPECTED=0
+clp_suite: vsim -c -wlf suite.wlf -l suite.transcript -gFULL_SUITE=true work.tb_spi_master -do do run.do
+clp_suite: EXIT=0; EXPECTED=0
+clp_negative: vsim -c -wlf negative.wlf -l negative.transcript -gWRONG_EXPECTED=true work.tb_spi_master -do do run.do
+clp_negative: EXIT=2; EXPECTED=2
+STDOUT_MARKERS_VERIFIED=1
+suite.wlf BYTES=114688 SHA256=1D6BB6056E61026C0C7D45A6007CB3C61ECAD44FC326335FC28FF7B72AB4D397
+negative.wlf BYTES=49152 SHA256=1F70252AEF6960E632D4B3AF124F64E5933B5E505124BAA22BAE5C57A51D5A89
+The initial post-run guard returned 6: BATCH_COMPLETE is available in captured stdout, absent from the simulator transcript. Archived stdout markers independently verified.

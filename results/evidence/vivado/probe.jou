@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Wed Dec  2 21:55:43 2026
+# Process ID: 30576
+# Current directory: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{f81427ea-1f53-4889-b4da-a85cdcc06a9a}/Temp/mys_vivado_2259efec
+# Command line: vivado.exe -mode batch -source probe.tcl -log probe.log -journal probe.jou
+# Log file: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{f81427ea-1f53-4889-b4da-a85cdcc06a9a}/Temp/mys_vivado_2259efec/probe.log
+# Journal file: C:/Users/mnnun/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{f81427ea-1f53-4889-b4da-a85cdcc06a9a}/Temp/mys_vivado_2259efec\probe.jou
+#-----------------------------------------------------------
+source probe.tcl

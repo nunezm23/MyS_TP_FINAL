@@ -1,0 +1,35 @@
+Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+    The vcom command compiles VHDL source code into a specified working library
+    (or to the work library by default).
+    
+    You can invoke vcom either from within Questa SIM or from the command
+    prompt of your operating system. You can invoke this command during
+    simulation.
+    
+    Compiled libraries are dependent on the major version of Questa SIM. When
+    moving between major versions, you must refresh compiled libraries using
+    the -refresh argument to vcom. This is not required for minor versions
+    (letter releases).
+    
+    All arguments to the vcom command are case-sensitive. For example, -WORK
+    and -work are not equivalent.
+    
+    Try the following to get help on specific options or categories: 
+
+    vcom -help all            : List all categories and options
+    vcom -help category       : List all categories
+    vcom -help <option>       : Help on an option
+    vcom -help <command-line> : Help on all options in a command-line
+    vcom -help <category>     : List all options in a category
+
+    Category:       The list of categories in vcom tool.
+
+    General         List most common general options
+    Analog          List options supporting analog mixed-signal (AMS)
+    Coverage        List options for Coverage
+    Debug           List options for debug, and assertion
+    GLS             List options for Gate Level Simulation
+    Language        List all options supported by hardware language Verilog/VHDL
+    Library         List options for design, work library
+    Messages        List all warn, error, note, fatal messages options
+    Optimize        List options for optimization

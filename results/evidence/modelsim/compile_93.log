@@ -1,0 +1,14 @@
+Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+Start time: 06:01:46 on Dec 03,2026
+vcom -93 -work work C:\Users\mnnun\OneDrive\Desktop\CLP_TP_FINAL\rtl\spi_master.vhd C:\Users\mnnun\OneDrive\Desktop\CLP_TP_FINAL\tb\tb_spi_master.vhd 
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Compiling entity spi_master
+-- Compiling architecture rtl of spi_master
+-- Compiling entity tb_spi_master
+-- Compiling architecture test of tb_spi_master
+-- Loading entity spi_master
+End time: 06:01:46 on Dec 03,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
